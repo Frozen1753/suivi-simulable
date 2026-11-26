@@ -1,13 +1,20 @@
 ---
-title: "Err 404"
+title: "Erreur 404"
 
 header:
-    title: "Err 404"
+  title: "Page introuvable"
 
-toc: false 
+toc: false
 lof: false
 ---
+import { FileQuestionMark } from "lucide-react";
 
-<u><b>[Err 404] Page not found</b></u>
+<h1>
+    <FileQuestionMark size={31} strokeWidth={1.5} aria-hidden="true" />
+    Erreur 404 
+</h1>
 
-There is no page at this address. :link[Back to home page]{href="/"}.
+La page que vous cherchez n’existe pas ou a été déplacée.
+<br/>
+
+Vérifiez l’adresse ou retournez à :link[l’accueil]{href="/"}.
