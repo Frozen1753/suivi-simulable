@@ -13,7 +13,7 @@ export default defineReport({
 
   header: {
     title: undefined, /* takes page title instead */
-    logo: <SimulableLogo />,
+    logo: <SimulableLogo className="svg-shadow" />,
     logoAlt: "Logo de SimuLABle"
   },
 
