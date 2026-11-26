@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
 
-  padding: var(--space-10);
+  padding: var(--size-10);
 
   background: rgb(20 12 9 / 88%);
   cursor: zoom-out;
@@ -25,7 +25,7 @@
 
 .close {
   position: absolute;
-  top: -40px;
+  top: 0;
   right: 0;
 
   border: 0;

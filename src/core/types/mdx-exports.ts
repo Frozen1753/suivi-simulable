@@ -1,3 +1,6 @@
+import type { ComponentType, ElementType } from "react";
+import type { PageFrontmatter } from "./frontmatter";
+
 /**
  * Shapes of the data the remark plugins (build/mdx) inject into the compiled
  * MDX module: `export const toc` and `export const figures`.
@@ -17,4 +20,13 @@ export interface FigureEntry {
   number: string;
   /** Plain-text caption ("" if none) */
   caption: string;
+}
+
+/** What importing a compiled .page.mdx gives. */
+export interface MDXModule {
+  default: ComponentType<{ components?: Record<string, ElementType> }>;
+  toc: TocEntry[];
+  figures: FigureEntry[];
+  /** Absent when the page has no frontmatter. */
+  frontmatter?: PageFrontmatter;
 }

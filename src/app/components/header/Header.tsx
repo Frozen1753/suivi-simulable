@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import ReportMakerLogo from "../../assets/report-maker_logo.svg?react";
+import { Link as RouterLink } from "react-router";
 import styles from "./Header.module.css";
 
 type HeaderProps = {
@@ -10,12 +10,14 @@ type HeaderProps = {
 
 export function Header({
   title = "[report title]",
-  logo = <ReportMakerLogo aria-label="Report Maker" />,
+  logo,
   logoAlt = "Logo",
 }: HeaderProps) {
   return (
     <header className={styles.header}>
-      <span className={styles.title}>{title}</span>
+      <RouterLink to="/" className={styles.title}>
+        {title}
+      </RouterLink>
 
       <div
         className={styles.logo}

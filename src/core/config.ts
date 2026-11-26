@@ -29,6 +29,12 @@ export type ReportConfig = {
     authors?: Author[];
     affiliations?: string[];
   };
+  toc?: boolean | {
+    title?: string;
+  };
+  lof?: boolean | {
+    title?: string;
+  };
 };
 
 /** Identity helper: autocompletion and type-checking for report/report.config.tsx. */

@@ -1,3 +1,4 @@
+@import "./constants.css";
 @import "./reset.css";
 @import "./tokens.css";
 
@@ -19,11 +20,11 @@ body {
 
 main {
   box-sizing: border-box;
-  width: calc(100% - 2rem);
+  width: calc(100% - var(--size-8));
   max-width: 75rem;
   min-height: 100vh;
   margin-inline: auto;
-  padding: 1.25rem 3.75rem 3.75rem;
+  padding: var(--size-5) var(--size-15) var(--size-15);
 
   background-color: var(--c-bg-surface);
   color: var(--c-text);
@@ -32,7 +33,7 @@ main {
 }
 
 :focus-visible {
-  border-radius: 0.125rem;
+  border-radius: var(--radius-1);
   outline: 3px solid var(--c-secondary);
   outline-offset: 3px;
 }
@@ -53,20 +54,20 @@ h6 {
 }
 
 h1 {
-  padding: 0.875rem 1.25rem;
-  border-radius: 1rem;
+  padding: calc(var(--size-0\.5) + var(--size-3)) var(--size-5);
+  border-radius: var(--radius-8);
   background-color: var(--c-primary);
   color: var(--c-text-on-accent);
   font-size: var(--text-h1);
 }
 
 h2 {
-  border-left: 6px solid var(--c-primary);
+  border-left: calc(var(--size-0\.5) + var(--size-1)) solid var(--c-primary);
   font-size: var(--text-h2);
 }
 
 h3 {
-  border-left: 6px solid var(--c-secondary);
+  border-left: calc(var(--size-0\.5) + var(--size-1)) solid var(--c-secondary);
   font-size: var(--text-h3);
 }
 
@@ -84,8 +85,8 @@ h6 {
 
 h2,
 h3 {
-  padding: 0.625rem 1rem;
-  border-radius: 0.75rem;
+  padding: calc(var(--size-0\.5) + var(--size-2)) var(--size-4);
+  border-radius: var(--radius-6);
   background-color: var(--c-bg-soft);
   color: var(--c-text);
 }
@@ -119,12 +120,12 @@ h6[id] {
 
 ul,
 ol {
-  padding-left: 3rem;
+  padding-left: var(--size-12);
 }
 
 ul > li,
 ol > li {
-  padding-left: 0.75rem;
+  padding-left: var(--size-3);
 }
 
 ul {
@@ -143,11 +144,14 @@ table {
   width: 100%;
   margin: 30px 0;
   border-collapse: collapse;
+
+  display: block;
+  overflow-x: scroll;
 }
 
 th,
 td {
-  padding: var(--space-3);
+  padding: var(--size-3);
   border: 1px solid var(--c-border);
 }
 
@@ -161,11 +165,11 @@ th {
    ========================================================== */
 
 .success {
-  margin: var(--space-5) 0;
-  padding: var(--space-4) var(--space-5);
+  margin: var(--size-5) 0;
+  padding: var(--size-4) var(--size-5);
 
   border: 1px solid var(--c-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-7);
   background: var(--c-bg-soft);
 }
 
@@ -177,9 +181,66 @@ th {
    RESPONSIVE
    ========================================================== */
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
+  body {
+    font-size: calc(var(--text-body) * 0.8);
+  }
+
   main {
     width: 100%;
-    padding: var(--space-4) var(--space-5) 60px;
+    padding: var(--size-4) var(--size-5) 60px;
+  }
+
+  /* ==========================================================
+     TITLES
+     ========================================================== */
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: var(--size-7) 0 0.8em;
+  }
+
+  h1 {
+    padding: calc(var(--size-3) + var(--size-0\.5)) var(--size-5);
+    border-radius: var(--radius-7);
+    font-size: calc(var(--text-h1) * 0.75);
+  }
+
+  h2 {
+    font-size: calc(var(--text-h2) * 0.75);
+  }
+
+  h3 {
+    font-size: calc(var(--text-h3) * 0.75);
+  }
+
+  h4 {
+    font-size: calc(var(--text-h4) * 0.75);
+  }
+
+  h5 {
+    font-size: calc(var(--text-h5) * 0.75);
+  }
+
+  h6 {
+    font-size: calc(var(--text-h6) * 0.75);
+  }
+
+  /* ==========================================================
+     LISTS
+     ========================================================== */
+
+  ul,
+  ol {
+    padding-left: var(--size-6);
+  }
+
+  ul > li,
+  ol > li {
+    padding-left: var(--size-2);
   }
 }

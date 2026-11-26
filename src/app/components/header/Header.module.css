@@ -22,13 +22,33 @@
 }
 
 .logo {
-  height: 2.5rem;
-  align-content: center;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
   color: var(--c-text-on-accent);
 }
 
-@media (max-width: 700px) {
+.logo img,
+.logo svg {
+  display: block;
+  width: 180px;
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
   .header {
-    padding: var(--space-3) var(--space-5);
+    padding: var(--size-3) var(--size-5);
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .logo img,
+  .logo svg {
+    width: 120px;
+    max-height: 36px;
   }
 }
