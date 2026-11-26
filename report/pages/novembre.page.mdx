@@ -1,9 +1,33 @@
-import { Collapsible } from "report-maker";
+---
+title: Novembre
+
+header:
+    title: Suivi mois de novembre
+
+cover:
+    date: Mercredi 26 Novembre 2026
+    title: Suivi mois de novembre
+---
+import { Collapsible, Tabs } from "report-maker";
 
 # Mois de Novembre
 
-<Collapsible>
+## Bilan général
 
-## Semaines (2-16 nov.)
+...
 
-</Collapsible>
+::separator{label="Semaines (2-16 nov.)"}
+# Semaines (2-16 nov.)
+
+::include{src="./novembre/debut_novembre.mdx"}
+
+::separator{label="Semaines (16-30 dec.)"}
+# Semaines (16-30 dec.)
+
+::include{src="./novembre/fin_novembre.mdx"}
+
+::separator{label="Fin du suivi de Novembre"}
+
+:link[Retourner sur le suivi d'Octobre ◄]{href="/octobre"}
+<br/>
+:link[Voir le suivi de Décembre ►]{href="/decembre"}
