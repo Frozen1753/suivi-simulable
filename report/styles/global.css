@@ -1,4 +1,4 @@
-@import "../generated/style/theme.css";
+@import "../custom/style/theme.css";
 @import "./fonts.css";
 
 h1,
@@ -10,7 +10,6 @@ h6 {
   font-weight: 700;
   font-family: var(--font-title);
   line-height: var(--line-height-heading);
-  display: flex;
   gap: 5px
 }
 

@@ -1,10 +1,15 @@
 .navigation {
     display: flex;
     justify-content: space-between;
-    gap: auto;
 }
 
 .nav-link {
     display: flex;
     gap: 5px;
+    align-items: center;
+    margin: 0;
+
+    p { 
+        margin: 0;
+    }
 }
