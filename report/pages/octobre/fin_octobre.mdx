@@ -9,9 +9,9 @@ import ImgInterpreteurGraphique from "../../assets/SimuLABle_interpreteur_graphi
 ## Description
 
 Durant cette période, nous avons bien avancé sur nos tâches, compte tenu du temps dont nous disposions.
-Grâce à des échanges et à des réunions régulières, nous avons pu nous mettre d’accord sur les grandes orientations du projet,
-tandis que chaque membre de l’équipe progressait parallèlement sur ses propres tâches.
-Cette organisation nous a permis d’atteindre l’ensemble des objectifs que nous nous étions fixés au 15/10.
+Grâce à des échanges et à des réunions régulières, nous avons pu nous mettre d'accord sur les grandes orientations du projet,
+tandis que chaque membre de l'équipe progressait parallèlement sur ses propres tâches.
+Cette organisation nous a permis d'atteindre l'ensemble des objectifs que nous nous étions fixés au 15/10.
 Nous sommes donc en mesure de remettre tous les livrables attendus pour le 31/10 et de nous concentrer sur les prochaines étapes du projet.
 
 ## Assignation des tâches
@@ -33,99 +33,160 @@ Nous sommes donc en mesure de remettre tous les livrables attendus pour le 31/10
 
 <u><b>Maquettes</b></u>
 
-Refontes :
-- Layout d'une page (Header + Footer)
-- Accueil (petites retouches)
-- Code (petites retouches)
+J'ai retravaillé plusieurs pages :
+
+- Le layout général (header et footer).
+- La page d'accueil, avec quelques retouches.
+- La page de code, avec quelques retouches.
+
+Pour ces maquettes, j'ai repris la même méthode que précédemment :
+j'ai réalisé le design directement en HTML, puis utilisé un plugin Figma pour le convertir en maquette.
 
 <Collapsible title="Voir les images">
     <Comparison>
         <Comparison.Left label="Avant">
-            Désolé, nous n'avons pas pensé à faire de screenshots des premières versions de notre Figma.
+            Désolé, nous n'avions pas pensé à faire des captures d'écran des premières versions dans Figma.
             <Figure lightbox>
                 <Figure.Media>
                     <ImageOff size={128} />
                 </Figure.Media>
                 <Figure.Caption>
-                    Ancien layout maquette
+                    Ancien layout de la maquette
                 </Figure.Caption>
             </Figure>
         </Comparison.Left>
         <Comparison.Right label="Après">
             <Figure lightbox>
                 <Figure.Media>
-                    <img src={ImgHeaderFooterFinal} alt="Refonte du layout maquette"/>
+                    <img src={ImgHeaderFooterFinal} alt="Refonte du layout de la maquette"/>
                 </Figure.Media>
                 <Figure.Caption>
-                    Refonte du layout maquette
+                    Refonte du layout de la maquette
                 </Figure.Caption>
             </Figure>
         </Comparison.Right>
     </Comparison>
 </Collapsible>
 
-Nouvelles pages
-- Challange
-- Environnement
+J'ai également créé deux nouvelles pages :
+- La page Challenge.
+- La page Environnement.
 
 <Collapsible title="Voir les images">
     <Figure lightbox>
         <Figure.Media>
-            <img src={ImgChallangeFinal} alt="Refonte de la page challange maquette"/>
+            <img src={ImgChallangeFinal} alt="Maquette de la page Challenge"/>
         </Figure.Media>
         <Figure.Caption>
-            Création de la page challange maquette
+            Création de la maquette de la page Challenge
         </Figure.Caption>
     </Figure>
     <Figure lightbox>
         <Figure.Media>
-            <img src={ImgEnvFinal} alt="Refonte de la page d'environnement maquette"/>
+            <img src={ImgEnvFinal} alt="Maquette de la page Environnement"/>
         </Figure.Media>
         <Figure.Caption>
-            Création de la page d'environnement maquette
+            Création de la maquette de la page Environnement
         </Figure.Caption>
     </Figure>
 </Collapsible>
 
 <u><b>Report Maker</b></u>
 
-Super grosses optimisations ! On passe de `15 Mo` à seulement un peu plus `700 Ko` en moyenne, soit plus leger que son propre équivalant en pdf !
+De très grosses optimisations ! La taille moyenne des fichiers est passée de `14 Mo` à un peu plus de `700 Ko`, soit un fichier plus léger que son propre équivalent en PDF !
 
 <Figure>
     <Figure.Media>
-        <img src={ImgReportMakerSizeReduction} alt="Optimisation taille de rapport Report Maker"/>
+        <img src={ImgReportMakerSizeReduction} alt="Réduction de la taille des rapports générés par le Report Maker"/>
     </Figure.Media>
     <Figure.Caption>
-        Optimisation taille de rapport Report Maker
+        Optimisation de la taille des rapports générés par le Report Maker
     </Figure.Caption>
 </Figure>
 
+Je ne vais essayer de ne pas trop rentrer dans les détails, mais j'ai réussi à réduire considérablement le poids de Shiki et de Mermaid dans le :term[build].
+
+- <Collapsible title="Mermaid">
+  Sans que je m'en rende compte, le build incluait à la fois le code des schémas et le code JavaScript nécessaire pour transformer ces descriptions en diagrammes.
+  L'astuce a été de générer les schémas pendant le développement, puis d'intégrer directement leur version :term[SVG] au build.
+  Ces fichiers sont très légers et restent nets quelle que soit l'échelle (c'est vraiment incroyable, vous ne vous rendez pas compte à quel point c'est puissant !)
+  
+  **ET BOUM !** `9 Mo` de moins.
+  </Collapsible>
+
+- <Collapsible title="Shiki">
+  - **ROUND 1** : Dans le même esprit, Shiki incluait les différents langages et thèmes, alors que le rapport n'en utilisait qu'une partie.
+    J'avais envisagé de repasser au fichier de styles :term[Highlight.js]{id="highlight_js"}, mais j'ai préféré garder Shiki,
+    qui me permettait d'obtenir de faire des rendus exacte à ceux des éditeur de code.
+    
+    L'astuce a été de récupérer les blocs de code, d'identifier les langages utilisés, puis de ne charger que ces langages et les deux thèmes nécessaires :
+    le thème sombre et le thème clair sélectionnés dans `ThemePanel`.
+  
+    **ET B-...!** ah j'ai parlé trop vite, seulement `1 Mo` de moins et encore... le gain dépendait du nombre de langages utilisés :
+    il diminuait vite si le rapport en contenait beaucoup.
+
+  - **ROUND 2** : en regardant de plus près son fonctionnement,
+    j'ai découvert que Shiki générait du HTML avec des balises `<span>` placées aux bons endroits pour colorer le code.
+    J'ai donc repris la même idée que pour Mermaid : détecter les thèmes et les langages réellement utilisés, puis pré-générer le HTML coloré avant de produire le fichier final.
+    Le rapport n'avait alors plus besoin d'embarquer tout Shiki pour afficher les blocs de code.
+    
+    **ET RE-BOUM !** `3 Mo` de plus en moins ! Voilà ce que j'appelle de l'optimisation !
+  </Collapsible>
+
+Au final, les fichiers produits pèsent environ `700 Ko`, selon leur contenu.
+Je mentirais si je disais que ces bricolages ont été faciles, mais ce qui compte, c'est que ça marche !
+
 <u><b>Engine</b></u>
 
-Apprendre le Rust c'est déjà pas mal non?
+J'ai passé pas mal de temps à apprendre :term[Rust], grâce à la documentation officielle et à de petits programmes que j'ai écrits de mon côté pour expérimenter.
+Je n'ai pas encore eu le temps de travailler sur l'engine, mais cette étape d'apprentissage me semblait nécessaire avant de commencer à le développer.
+
+Ce qui est pratique, c'est que lorsque je fais une erreur, le compilateur m'indique souvent précisément où elle se trouve et peut même suggérer une correction.
+Cela m'évite parfois d'aller chercher de l'aide ailleurs sur des forums ou d'appeler l'IA au secours. C'est absolument incroyable !
 
 <u><b>Setup du projet monorepo</b></u>
 
-Fix les icones et PixiJS, apprendre à utiliser les fichiers LESS de TaigaUI
+Noah s'est occupé de mettre en place le projet :term[monorepo]. De mon côté, j'ai vérifié que la partie Rust de mon environnement frontend fonctionnait.
+Après quelques corrections et plusieurs allers-retours avec le reste du groupe, tout était stable.
 
-<u><b>Interpreteur Graphique</b></u>
+Il me restait à vérifier comment concevoir des composants avec :term[Angular] et notre kit d'interface :term[Taiga UI]{id="taiga_ui"},
+et à tester que :term[PixiJS] fonctionnait bien pour l'interpréteur graphique.
+J'ai aussi dû apprendre à utiliser un nouveau type de fichier de style, :term[LESS], utilisé par Taiga UI pour remplacer ou ajuster les styles par défaut.
 
-Un interpreteur graphique capable d'afficher, effacer des svg simples (arrow, square, circle, triangle),
-cela ne differrait pas beaucoup du React auquel j'étais habitué car tout étant en Typescript.
+<u><b>Interpréteur graphique</b></u>
 
-Il n'y a encore aucune fonctionnalités, seul le bouton Step Forward est fonctionnel.
+J'ai rapidement retrouvé mes bases sur PixiJS. Son utilisation ne changeait pas radicalement de React, puisque l'essentiel du travail se faisait en :term[TypeScript].
+J'ai donc créé un petit interpréteur graphique capable d'afficher et d'effacer des formes simples : flèche, carré, cercle et triangle; ce sont nos :term[assets]{id="asset"}.
+C'est encore très basique, mais c'est déjà suffisant pour le moment.
 
-L'écran lit simplement un fichier json d'instruction.
+<Collapsible title="Comment ca marche?">
+On peut choisir un asset à afficher avec le champ `type`, contrôler sa position avec les coordonnées `x` et `y`, définir son angle avec `rotation`,
+puis régler les couleurs de remplissage et de contour avec `fill` et `stroke`. Enfin, chaque entité peut être identifiée grâce à son `id`.
+
+Il ne manque plus que la gestion des commandes `actions` :
+
+- `create` crée une entité à partir des informations fournies.
+- `update` ne modifie que les champs précisés d'une frame à l'autre, par exemple `x` et `y` lors d'un déplacement.
+- `delete` retire l'entité de l'écran à la frame suivante. Seul son `id` est nécessaire.
+
+Côté interface, il n'y a pas encore beaucoup de fonctionnalités : seuls les boutons `Reset` et `Next Frame` fonctionnent. Je prévois également d'ajouter :
+
+- `Debug`, pour afficher les informations de la frame actuelle.
+- `Start`, pour lancer l'animation, avec éventuellement un réglage de la vitesse.
+- `Previous Frame`, pour revenir à la frame précédente.
+</Collapsible>
+
+L'écran lit simplement un fichier d'instructions au format JSON.
 
 <Collapsible title="Voir les images">
     <Tabs>
         <Tabs.Item label="Écran PixiJS">
             <Figure lightbox>
                 <Figure.Media>
-                    <img src={ImgInterpreteurGraphique} alt="Création d'un écran PixiJS"/>
+                    <img src={ImgInterpreteurGraphique} alt="Écran de l'interpréteur graphique avec PixiJS"/>
                 </Figure.Media>
                 <Figure.Caption>
-                    Création d'un écran PixiJS
+                    Écran de l'interpréteur graphique avec PixiJS
                 </Figure.Caption>
             </Figure>
         </Tabs.Item>
