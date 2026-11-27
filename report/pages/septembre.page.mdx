@@ -9,6 +9,7 @@ cover:
     title: Suivi mois de septembre
 ---
 import { Collapsible, Term, Figure, Tabs } from "report-maker";
+import { PageNavigation } from "../custom/components/PageNavigation";
 import IgSimulable1 from "../assets/SimeLABle_identite_graphique_1.png";
 import IgSimulable2 from "../assets/SimeLABle_identite_graphique_2.png";
 
@@ -155,11 +156,13 @@ L'idée est de pouvoir écrire du :term[MDX], combinant la simplicité du Markdo
 Noah, étant (comme à son habitude 🙄) mon :term[sparring-partner]{id="sparring_partner"} attitré, a fini par m'accompagner occasionnellement dans le développement.
 <br/>
 
-Le projet est fonctionnel, mais malheureusement pas encore assez optimisé. Le résultat est très plaisant visuellement et permet une rédaction facile, mais pèse encore trop lourd :
+Le projet est fonctionnel, mais malheureusement pas encore assez optimisé.
+Le résultat est très plaisant visuellement et permet une rédaction facile, mais pèse encore trop lourd :
 les fichiers produits pèsent en moyenne 15 Mo (aïe !).
 
 :::callout{title="Anecdote" type="info"}
-Il s'agit d'une évolution spirituelle de nos anciennes méthodes pour réaliser nos rapports. L'année dernière, Noah et moi avions fini avec un Markdown de 1 000 lignes, surchargé en CSS et HTML.
+Il s'agit d'une évolution spirituelle de nos anciennes méthodes pour réaliser nos rapports.
+L'année dernière, Noah et moi avions fini avec un Markdown de 1 000 lignes, surchargé en CSS et HTML.
 C'était très joli et très complet, mais beaucoup trop long et éprouvant pour être convenablement répété pour d'autres rendus.
 :::
 <br/>
@@ -194,4 +197,9 @@ J'ai écrit les parties mentionnées précédemment, à l'exception du Report Ma
 
 ::separator{label="Fin du suivi de Septembre"}
 
-:link[Voir le suivi d'Octobre ►]{href="/octobre"}
+<PageNavigation    
+    prev="/"     
+    next="/novembre"     
+    prevContent={<p>Retourner à l'accueil</p>} 
+    nextContent={<p>Voir le suivi d'Octobre</p>} 
+/>

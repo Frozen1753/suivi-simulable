@@ -9,6 +9,7 @@ cover:
     title: Suivi mois de octobre
 ---
 import { Collapsible, Tabs } from "report-maker";
+import { PageNavigation } from "../custom/components/PageNavigation";
 
 # Mois d'Octobre
 
@@ -28,6 +29,9 @@ import { Collapsible, Tabs } from "report-maker";
 
 ::separator{label="Fin du suivi d'Octobre"}
 
-:link[Retourner sur le suivi de Septembre ◄]{href="/septembre"}
-<br/>
-:link[Voir le suivi de Novembre ►]{href="/novembre"}
+<PageNavigation    
+    prev="/septembre"     
+    next="/novembre"     
+    prevContent={<p>Retourner sur le suivi de Septembre</p>} 
+    nextContent={<p>Voir le suivi de Novembre</p>} 
+/>
