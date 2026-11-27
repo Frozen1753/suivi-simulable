@@ -50,7 +50,7 @@
 
     border-radius: var(--radius-7);
     object-fit: contain;
-    box-shadow: var(--shadow-medium);
+    filter: drop-shadow(0 0 5px var(--logo-outline)) drop-shadow(0 0 5px color-mix( in srgb, var(--logo-outline) 45%, transparent ))
   }
 }
 
