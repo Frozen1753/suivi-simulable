@@ -177,6 +177,96 @@ J'ai écrit les parties mentionnées précédemment, à l'exception du Report Ma
 - Veilles technologique pour le backend et base de données
 - Schematisation de la base de donnée avec OnlineDB (Eliot est chiant!)
 - Redaction document de cadrage
+<br/>
+
+<u><b>Veille technologique</b></u><br/>
+J'ai été en charge de réaliser la veille technologique en suivant certains critères :
+- On voulait un peu de défi ;
+- On voulait apprendre.
+<br/>
+
+En partant de ce principe là, j'ai chercher une stack technique qui se focalise autours de Rust pour le back + engine, apportant une touche de challenge et de fraicheur avec un nouveau language à apprendre. En revanche, pour le frontend, afin d'avoir une technologie proche de ce qu'on connait déjà, Grigor a suggéré Angular, personne ne s'étant opposé, nous l'avons adopter pour le front mais concernant le back...
+<br/>
+
+Bon, déjà, pour la base de données, PostgreSQL est souvent la meilleur solution pour bien des raisons (performances, facilité d'utilisations, les types (uuid, ip, etc.), et la quantité de documentation derrière) donc ce n'était pas une grande question quelle moteur de base de données nous allions utiliser.
+<br/>
+
+Couplé avec SeaORM afin d'avoir un système rapide à mettre en place et flexible en cas de changement, comme son nom l'indique, c'est un ORM asynchrone qui permet d'éxecuter plusieurs requêtes en simultané.
+<br/>
+
+Cependant, il nous fallait aussi un backend et un engine.
+<br/>
+
+C'est en regardant une crate qui proposait une fonction `eval`, que je me suis rendu compte que la crate en question proposait bien plus qu'une simple fonction, elle proposait **Rhai**!
+<br/>
+
+Après vérification, Rhai est un moteur, qui va compiler un script qui mixe du Rust et du TS, le Rhai Script donc, et va éxecuter ce code dans une sandbox de manière sécuriser et en plus en offrant la possibilité de personnaliser le moteur, c'est-à-dire de lui mettre à dispositions des ressources, d'interdir un certain niveau de récursivité et bien plus encore afin d'éviter toute attaque type DOS (Denial-Of-Service).
+<br/>
+
+Donc c'est bon, nous avions notre moteur mais afin de rajouter une couche de sécurité, la création d'un second backend sera nécessaire, le `engine-service`. Là où le `backend` n'aura qu'à gérer les données de manières sécurisée, `engine-service` lui devra éxecuter du code provenant de source inconnu dès lors qu'on le lui demandera, comme ça, si le moteur est surchargé, le backend qui gère les données et interactions avec le front ne le sera pas.
+<br/>
+
+Enfin, il ne nous manquait qu'une' techno pour avoir un vrai backend. 
+<br/>
+
+Étant donné que Rust est assez nouveau, il n'a pas beaucoup de framework d'API bien anchré. Mais Axum en fait parti, l'un des frameworks les plus stables et prêt pour des mises en production pour faire office de serveur API et ce de manière asynchrone utilisant l'écosystème Tokio (Asynchronisation) et Tower (Bibliothèque de composants réseaux), deux des plus utilisés pour les communications réseaux et plus encore.
+<br/>
+
+<Collapsible title="Voir les idées retenues pour plus tard">
+
+Un peu comme une vidéo youtube, ca serait cool de pouvoir charger la simulation petit a petit, naviguer sur toute la partie que nous avons déjà et une fois complètement chargé, faire ce que l'on veut.
+<br/>
+
+Pour cela, utiliser NATS afin d'avoir les clients qui recoivent des petits paquets de données rapidement et régulièrement afin de ne pas avoir à attendre que la simulation se complète pour la voir. Permettant aussi d'avoir un aspect responsive pour l'utilisateur en le laissant comprendre qu'aussi lent soit il, il se passe quelque chose.
+<br/>
+    
+</Collapsible>
+<br/>
+
+<Collapsible title="Voir les idées abandonnées">
+
+Pour gérer la BDD dans l'API, il y avait trois candidats :
+
+||SqlX|SeaORM|Diesel|
+|---|---|---|---|
+|ORM?|Non|Oui|Non|
+|Asynchrone?|Oui|Oui|Non|
+|Objectif(s)|Utilisation de SQL manuelle avec des sécurités à la compilation. Toutes les queries créées sont éxecuté à vide (dry-run) afin de vérifier qu'elle sont comforme avec la BDD.|Une mise en place rapide avec une très grande flexibilité.|Un query builder qui offre plus de flexibilité que du simple SQL et plus de sécurité qu'un ORM.|
+
+Au final, du au peu de temps dont nous disposons, l'utilisation de SeaORM semble être une bonne idée surtout qu'entre la phase de maquettage et le mise en prod, les tables (et les requêtes) auront le temps de largement changer.
+<br/>
+
+Pour l'engine, on a regardé les différentes possibilités avec Eliot :
+- Faire notre propre language de script : ❌ C'est mort, trop complexe avec le peu de temps qu'on a, il ne sera jamais fini à temps.
+- Faire un système de bloc comme Scratch : ❌ C'est mieux mais il faut pouvoir vérifier que notre système est approximativement Turing Complete, trop complexe en si peu de temps.
+- Utiliser la grande et unique fonction `eval` : ❌ Autant dire qu'on déteste la sécurité et :term[qu'on a une confiance aveugle en nos utilisateurs]{id="userFunnyTerm"}.
+<br/>
+
+Mais comme dit précédemment, en trouvant la fonction `eval`, nous avons trouvé l'outil dont nous avions besoin : Rhai.
+<br/>
+
+Pour l'API, nous avions pas mal de choix, Axum, Actix Web, Salvo, Rocket, Loco.
+<br/>
+
+Pour faire court, Axum et Actix Web sont les plus réputés et les plus robustes. Rocket et Salvo n'ont qu'un mainteneur actif avec un rythme d'activité très lent. Loco, quant à lui, se décrit comme utilisant Axum sous le capot mais en offrant des nouvelles features pas présentes de base.
+<br/>
+
+Etant donné qu'Axum est généralement le plus cité / utilisé, avec le plus de crate se basant sur axum pour certaines fonctionnalités, je l'ai choisi.
+<br/>
+
+<u><b>Autres idées</b></u><br/>
+
+J'avais pensé à l'utilisation de WASM afin d'intégrer le moteur directement au frontend et faire tourner les simulations directement chez le client cependant, il y avait quelques problèmes. Déjà, faire tourner un code potentiellement malveillant qu'un utilisateur aurait récupérer sur sa machine n'est généralement pas une bonne idée, autant qu'on se fasse pirater plutot que laissé le client se faire douiller.
+<br/>
+
+Ensuite, donner les scripts ainsi que le moteur à l'utilisateur veut dire qu'il pourrait modifier le contenu des scripts en interceptant les paquets, les modifiants et en les renvoyant, permettant donc de tricher avec potentiellement la possibilité de modifier directement le moteur mais ca j'en suis moins sur.
+<br/>
+
+Enfin, le système dont moi et Eliot avons pensé pour les simulations sont de sauvegarder un fichier d'instructions, comme ca, une runs peut etre revu meme s'il y avait un question d'aléatoire dedans. De ce fait, le moment ou le fichier est généré, il doit être renvoyé au backend, l'utilisateur pourrait le modifier afin de s'avantager de manière injuste avant de le renvoyer, laissant le backend penser que tout va bien.
+<br/>
+
+</Collapsible>
+<br/>
 
 </Tabs.Item>
 <Tabs.Item label="Grigor">

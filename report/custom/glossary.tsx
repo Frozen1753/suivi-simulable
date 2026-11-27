@@ -17,5 +17,6 @@ export const terms = {
   build: <>L'étape où les fichiers et le code d'un projet sont préparés ou transformés pour produire une version utilisable ou publiable.</>,
   run: <>Le fonctionnement d'un logiciel ou d'un service après son lancement, notamment les ressources nécessaires pour qu'il reste accessible aux utilisateurs.</>,
   sae: <>Une Situation d'Apprentissage et d'Évaluation : un projet pédagogique qui permet aux étudiants de mettre en pratique leurs connaissances.</>,
-  hit: <>Une création ou un produit qui connaît un grand succès et devient très populaire auprès du public.</>
+  hit: <>Une création ou un produit qui connaît un grand succès et devient très populaire auprès du public.</>,
+  userFunnyTerm: "C'est pas le cas! Ils veulent notre mal!",
 } satisfies GlossaryEntries;
