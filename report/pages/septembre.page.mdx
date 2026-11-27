@@ -82,7 +82,7 @@ Voici la section de la progression de chaque membre. Une explication de leur tra
 
 ### Eliot
 
-<u><b>Identité Graphique</b></u>
+<u>**Identité Graphique**</u>
 
 L'identité graphique a été terminée dès le premier jour.
 J'ai pu designer l'icône et le logo, faire le choix du thème, des couleurs, du slogan, des polices d'écriture, etc.
@@ -107,14 +107,14 @@ Ainsi, le projet a trouvé son nom : "SimuLABle" (Simulation Ludique d'Automate 
     </Figure>
 </Collapsible>
 
-<u><b>Veille Technologique</b></u>
+<u>**Veille Technologique**</u>
 
 Étant responsable de l':term[engine], j'ai accompagné [Noah](#noah) dans ses études sur la stack technique.
 Écrire notre propre :term[pseudo-langage]{id="pseudo_langage"} de programmation ne semble pas être la meilleure solution.
 En étudiant les possibilités offertes par :term[Rust], nous avons retenu :term[Rhai] pour l'exécution du code provenant des utilisateurs.
 De plus, nous pourrions isoler l'engine sur un deuxième backend, lié au principal, mais effectuant des appels restreints par principe d'étanchéité.
 
-<u><b>Veille Concurrentielle</b></u>
+<u>**Veille Concurrentielle**</u>
 
 En effectuant mes recherches, j'ai été surpris de voir qu'il y avait peu de projets similaires, mais qu'aucun n'avait en tête ce que nous voulons accomplir.
 Ce n'est pas très étonnant étant donné que notre projet n'est pas destiné au grand public, mais à un usage pédagogique au sein de l'IUT.
@@ -123,7 +123,7 @@ Parmi mes recherches, quelques projets ont retenu mon attention comme Screeps (u
 NetLogo (qui se rapprocherait le plus de notre aspect pédagogique), ou encore CodinGame, CodeCombat et RoboCode pour le côté "défis"/"classement".
 Il y avait également Leek Wars, proposé par notre professeur et client M. Delavernhe, qui a été la toute première inspiration pour le projet.
 
-<u><b>Veille Financière</b></u>
+<u>**Veille Financière**</u>
 
 Étant donné que le projet développé s'inscrit dans un cadre étudiant et pédagogique, son objectif principal n'est pas commercial.
 Cela n'est pas non plus utile de compter le coût du :term[build], sachant qu'il correspond simplement à notre temps de développement dans le cadre de la SAÉ.
@@ -135,7 +135,7 @@ Cela dit, à plus long terme (si notre projet est un vrai *:term[hit]* et se dé
 Une piste envisagée serait alors l'adoption d'un modèle :term[freemium]. Les fonctionnalités essentielles resteraient ainsi accessibles gratuitement,
 tandis que certaines fonctionnalités ou capacités avancées pourraient être proposées dans une offre payante.
 
-<u><b>Études :term[Engine]</b></u>
+<u>**Études :term[Engine]**</u>
 
 Ayant déjà beaucoup travaillé sur des projets :term[React] ou :term[TypeScript], ainsi que sur un projet personnel cet été, je suis confiant de pouvoir réaliser l'engine avec ces technologies.
 Mais comme nous sommes en :term[SAÉ] et que le but est d'apprendre, j'ai étudié la possibilité d'utiliser un langage offrant une bonne solidité de code et de bonnes performances en calcul. Après de nombreuses discussions avec Noah, la possibilité d'utiliser Rust et d'interpréter les scripts en Rhai semblait être une bonne solution.
@@ -143,7 +143,7 @@ Mais comme nous sommes en :term[SAÉ] et que le but est d'apprendre, j'ai étudi
 Côté visualisation, mes options étaient :term[PixiJS], :term[ThreeJS] ou mon propre code. Voulant privilégier les performances, les deux outils externes semblent être le meilleur choix.
 Cela dit, ThreeJS étant utile pour le calcul 3D, PixiJS semble être la solution la plus raisonnable.
 
-<u><b>Report Maker</b></u>
+<u>**Report Maker**</u>
 
 En parallèle, j'ai initialisé un projet React se basant sur le :term[plugin] :link[vite-plugin-singlefile]{href="https://www.npmjs.com/package/vite-plugin-singlefile" icon=true}.
 Cela permettrait de compiler une page éditable en :term[Markdown] en un unique fichier HTML, à la manière d'un PDF, mais avec la possibilité d'inclure des vidéos et du JavaScript.
@@ -161,12 +161,12 @@ L'année dernière, Noah et moi avions fini avec un Markdown de 1 000 lignes, su
 C'était très joli et très complet, mais beaucoup trop long et éprouvant pour être convenablement répété pour d'autres rendus.
 :::
 
-<u><b>Maquettes</b></u>
+<u>**Maquettes**</u>
 
 Une fois l'identité graphique terminée, je me suis lancé dans le maquettage,
 en posant les bases des pages et en recevant l'aide de Grigor pour le design basique d'un layout incluant un header et un footer.
 
-<u><b>Document de cadrage</b></u>
+<u>**Document de cadrage**</u>
 
 J'ai écrit les parties mentionnées précédemment, à l'exception du Report Maker, car notre rendu était rédigé avec ce dernier.
 
@@ -179,7 +179,7 @@ J'ai écrit les parties mentionnées précédemment, à l'exception du Report Ma
 - Schematisation de la base de donnée avec OnlineDB ([Eliot](#eliot) est chiant!)
 - Rédaction document de cadrage
 
-<u><b>Veille technologique</b></u>
+<u>**Veille technologique**</u>
 
 J'ai été en charge de réaliser la veille technologique en suivant certains critères :
 - On voulait un peu de défi ;
@@ -309,7 +309,7 @@ Pour faire court, Axum et Actix Web sont les plus réputés et les plus robustes
 
 Etant donné qu'Axum est généralement le plus cité / utilisé, avec le plus de crate se basant sur axum pour certaines fonctionnalités, je l'ai choisi.
 
-<u><b>Autres idées</b></u>
+<u>**Autres idées**</u>
 
 J'avais pensé à l'utilisation de WASM afin d'intégrer le moteur directement au frontend et faire tourner les simulations directement chez le client cependant, il y avait quelques problèmes. Déjà, faire tourner un code potentiellement malveillant qu'un utilisateur aurait récupérer sur sa machine n'est généralement pas une bonne idée, autant qu'on se fasse pirater plutot que laissé le client se faire douiller.
 

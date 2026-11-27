@@ -31,7 +31,7 @@ Nous sommes donc en mesure de remettre tous les livrables attendus pour le 31/10
 
 ### Eliot
 
-<u><b>Maquettes</b></u>
+<u>**Maquettes**</u>
 
 J'ai retravaillé plusieurs pages :
 
@@ -91,7 +91,7 @@ J'ai également créé deux nouvelles pages :
     </Figure>
 </Collapsible>
 
-<u><b>Report Maker</b></u>
+<u>**Report Maker**</u>
 
 De très grosses optimisations ! La taille moyenne des fichiers est passée de `14 Mo` à un peu plus de `700 Ko`, soit un fichier plus léger que son propre équivalent en PDF !
 
@@ -136,7 +136,7 @@ Je ne vais essayer de ne pas trop rentrer dans les détails, mais j'ai réussi �
 Au final, les fichiers produits pèsent environ `700 Ko`, selon leur contenu.
 Je mentirais si je disais que ces bricolages ont été faciles, mais ce qui compte, c'est que ça marche !
 
-<u><b>Engine</b></u>
+<u>**Engine**</u>
 
 J'ai passé pas mal de temps à apprendre :term[Rust], grâce à la documentation officielle et à de petits programmes que j'ai écrits de mon côté pour expérimenter.
 Je n'ai pas encore eu le temps de travailler sur l'engine, mais cette étape d'apprentissage me semblait nécessaire avant de commencer à le développer.
@@ -144,7 +144,7 @@ Je n'ai pas encore eu le temps de travailler sur l'engine, mais cette étape d'a
 Ce qui est pratique, c'est que lorsque je fais une erreur, le compilateur m'indique souvent précisément où elle se trouve et peut même suggérer une correction.
 Cela m'évite parfois d'aller chercher de l'aide ailleurs sur des forums ou d'appeler l'IA au secours. C'est absolument incroyable !
 
-<u><b>Setup du projet monorepo</b></u>
+<u>**Setup du projet monorepo**</u>
 
 Noah s'est occupé de mettre en place le projet :term[monorepo]. De mon côté, j'ai vérifié que la partie Rust de mon environnement frontend fonctionnait.
 Après quelques corrections et plusieurs allers-retours avec le reste du groupe, tout était stable.
@@ -153,13 +153,13 @@ Il me restait à vérifier comment concevoir des composants avec :term[Angular] 
 et à tester que :term[PixiJS] fonctionnait bien pour l'interpréteur graphique.
 J'ai aussi dû apprendre à utiliser un nouveau type de fichier de style, :term[LESS], utilisé par Taiga UI pour remplacer ou ajuster les styles par défaut.
 
-<u><b>Interpréteur graphique</b></u>
+<u>**Interpréteur graphique**</u>
 
 J'ai rapidement retrouvé mes bases sur PixiJS. Son utilisation ne changeait pas radicalement de React, puisque l'essentiel du travail se faisait en :term[TypeScript].
 J'ai donc créé un petit interpréteur graphique capable d'afficher et d'effacer des formes simples : flèche, carré, cercle et triangle; ce sont nos :term[assets]{id="asset"}.
 C'est encore très basique, mais c'est déjà suffisant pour le moment.
 
-<Collapsible title="Comment ca marche?">
+<Collapsible title="Comment ça marche?">
 On peut choisir un asset à afficher avec le champ `type`, contrôler sa position avec les coordonnées `x` et `y`, définir son angle avec `rotation`,
 puis régler les couleurs de remplissage et de contour avec `fill` et `stroke`. Enfin, chaque entité peut être identifiée grâce à son `id`.
 
@@ -244,7 +244,7 @@ L'écran lit simplement un fichier d'instructions au format JSON.
 
 ### Noah
 
-<u><b>Report Maker</b></u>
+<u>**Report Maker**</u>
 
 remark-directive, Tailwind mais `0.7 Mo` à `0.8 Mo`
 
