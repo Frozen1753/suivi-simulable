@@ -1,10 +1,9 @@
-import { Figure } from "report-maker";
+import { ImageOff } from "lucide-react";
+import { Comparison, Figure } from "report-maker";
 import ImgReportMakerSizeReduction from "../../assets/ReportMaker_size_reduction.png";
 import ImgChallangeFinal from "../../assets/SimuLABle_Challange.png";
-import ImgCodeFinal from "../../assets/SimuLABle_Code.png";
 import ImgEnvFinal from "../../assets/SimuLABle_Env.png";
 import ImgHeaderFooterFinal from "../../assets/SimuLABle_HeaderFooter.png";
-import ImgHomeFinal from "../../assets/SimuLABle_Home.png";
 import ImgInterpreteurGraphique from "../../assets/SimuLABle_interpreteur_graphique.png";
 
 ## Description
@@ -35,35 +34,34 @@ Nous sommes donc en mesure de remettre tous les livrables attendus pour le 31/10
 <u><b>Maquettes</b></u>
 
 Refontes :
-- Page d'Accueil
 - Layout d'une page (Header + Footer)
-- Page de Code
+- Accueil (petites retouches)
+- Code (petites retouches)
 
 <Collapsible title="Voir les images">
-    <Figure lightbox>
-        <Figure.Media>
-            <img src={ImgHeaderFooterFinal} alt="Refonte du layout maquette"/>
-        </Figure.Media>
-        <Figure.Caption>
-            Refonte du layout maquette
-        </Figure.Caption>
-    </Figure>
-    <Figure lightbox>
-        <Figure.Media>
-            <img src={ImgHomeFinal} alt="Refonte de la page d'accueil maquette"/>
-        </Figure.Media>
-        <Figure.Caption>
-            Refonte de la page d'accueil maquette
-        </Figure.Caption>
-    </Figure>
-    <Figure lightbox>
-        <Figure.Media>
-            <img src={ImgCodeFinal} alt="Refonte de la page de code maquette"/>
-        </Figure.Media>
-        <Figure.Caption>
-            Refonte de la page de code maquette
-        </Figure.Caption>
-    </Figure>
+    <Comparison>
+        <Comparison.Left label="Avant">
+            Désolé, nous n'avons pas pensé à faire de screenshots des premières versions de notre Figma.
+            <Figure lightbox>
+                <Figure.Media>
+                    <ImageOff size={128} />
+                </Figure.Media>
+                <Figure.Caption>
+                    Ancien layout maquette
+                </Figure.Caption>
+            </Figure>
+        </Comparison.Left>
+        <Comparison.Right label="Après">
+            <Figure lightbox>
+                <Figure.Media>
+                    <img src={ImgHeaderFooterFinal} alt="Refonte du layout maquette"/>
+                </Figure.Media>
+                <Figure.Caption>
+                    Refonte du layout maquette
+                </Figure.Caption>
+            </Figure>
+        </Comparison.Right>
+    </Comparison>
 </Collapsible>
 
 Nouvelles pages
@@ -132,7 +130,7 @@ L'écran lit simplement un fichier json d'instruction.
             </Figure>
         </Tabs.Item>
         <Tabs.Item label="Frames JSON">
-            ```json
+            ```json bar name="mock_frames.json"
             [
                 {
                     "frame": 0,

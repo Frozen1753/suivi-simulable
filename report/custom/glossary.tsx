@@ -19,4 +19,9 @@ export const terms = {
   sae: <>Une Situation d'Apprentissage et d'Évaluation : un projet pédagogique qui permet aux étudiants de mettre en pratique leurs connaissances.</>,
   hit: <>Une création ou un produit qui connaît un grand succès et devient très populaire auprès du public.</>,
   userFunnyTerm: "C'est pas le cas! Ils veulent notre mal!",
+  dead_code: <>Des segments de code source inutilisé durant l’exécution ou le <GlossaryTerm>build</GlossaryTerm> d’un programme.</>,
+  shiki: <>Un outil qui met en forme et colore du code source selon le langage et le thème choisis. <Link href="https://shiki.matsu.io/" icon>[En savoir plus]</Link></>,
+  mermaid: <>Un outil qui génère des diagrammes à partir de descriptions textuelles, par exemple pour représenter un organigramme ou un diagramme de séquence. <Link href="https://mermaid.js.org/" icon>[En savoir plus]</Link></>,
+  rollup_plugin_visualizer: <>Un plugin de Rollup qui produit une représentation visuelle des modules inclus dans un build. Il aide à repérer les éléments qui contribuent le plus à la taille des fichiers générés. <Link href="https://www.npmjs.com/package/rollup-plugin-visualizer" icon>[En savoir plus]</Link></>,
+  coloration_syntaxique: <>La mise en couleur des différentes parties du code source selon leur rôle (mots-clés, chaînes de caractères, commentaires, etc.), afin d’en faciliter la lecture.</>,
 } satisfies GlossaryEntries;

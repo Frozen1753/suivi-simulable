@@ -1,4 +1,5 @@
-import { ImageOff } from "lucide-react";
+import ImgCodeFinal from "../../assets/SimuLABle_Code.png";
+import ImgHomeFinal from "../../assets/SimuLABle_Home.png";
 
 ## Description
 
@@ -25,35 +26,72 @@ Coté stack nous avons presque finalisé tous les choix, la tâche du document d
 
 ### Eliot
 
-<u><b>Maquettes</b></u>
+<u>**Report Maker**</u>
 
-Pages
-- Accueil
-- Code
+Pendant ces deux semaines, mon travail a été entrecoupé par les cours, les révisions et les devoirs.
+J’ai tout de même pu avancer sur le Report Maker. Après tout, cet outil allait servir pour la SAÉ, mais aussi pour les cours.
+
+J’ai terminé plusieurs composants. Il était désormais facile de rédiger une page de rapport à l’aide de composants :term[React] assez classiques, tels que :
+
+- `<Callout/>` : une annotation colorée pouvant servir à donner une information, signaler un point de vigilance, etc.
+- `<Collapsible/>` : une section dépliable permettant de masquer les parties plus facultatives.
+- `<Comparaison/>` : deux onglets pour comparer rapidement différents éléments (images, code, etc.).
+- `<Separator/>` : une ligne de séparation, avec la possibilité d’y ajouter un libellé.
+- `<Tabs/>` : des onglets pour présenter ou organiser plusieurs options.
+- `<Figure/>` : un composant permettant d’afficher un média, d’y ajouter une légende et de zoomer sur les images les plus détaillées.
+
+J’ai également ajouté des fonctionnalités plus complexes :
+
+- `TOC` (*Table of Contents*), ou « sommaire », qui rassemble les titres du document au début de celui-ci.
+- `LOF` (*List of Figures*), ou « liste des figures », qui répertorie les figures du document.
+- :term[Mermaid], qui permet de créer rapidement des schémas plutôt que de les dessiner à la main.
+- `<Code/>`, qui affiche du code avec de la :term[coloration syntaxique]{id="coloration_syntaxique"}, permet de le copier facilement et peut afficher un nom de fichier.
+- Les thèmes sombre et clair, sélectionnés en fonction des préférences du navigateur. De quoi éviter de s’exploser les yeux à minuit ou de ne rien voir en plein soleil !
+- :term[Shiki], le moteur de coloration syntaxique utilisé par `<Code/>`, s’adapte lui aussi au thème sélectionné.
+- `ThemePanel`, qui permet de modifier facilement le style du rapport sans avoir à parcourir les variables CSS. 
+- `ExportPanel`, qui permet d’exporter les projets sans passer par la ligne de commande.
+
+Le plus gros du projet (*du moins, le plus simple*) était terminé.
+Il me restait maintenant à m’attaquer au problème qui pesait le plus lourd : essayer de réduire les 15 Mo.
+J’ai donc commencé par supprimer autant de :term[dead code]{id="dead_code"} que possible.
+J’ai aussi utilisé des outils comme :term[rollup-plugin-visualizer]{id="rollup_plugin_visualizer"},
+dont j’étais déjà devenu fan lors de la dernière SAÉ, afin de comprendre quels éléments contribuaient le plus à la taille du fichier.
+
+J’ai ainsi identifié les principaux responsables, qui représentaient à eux seuls 95 % du poids : Shiki et Mermaid.
+Il me restait encore à trouver comment réduire leur impact.
+
+<u>**Maquettes**</u>
+
+Pour commencer le maquettage, j’ai réalisé les pages qui me semblaient les plus importantes :
+
+- La page d’accueil, pour mettre en valeur l’identité graphique sur une page complète.
+- La page de code, qui présente la fonctionnalité phare du projet.
+
+Ces premières maquettes n’étaient encore que des esquisses, et je n’avais pas le même niveau de maîtrise que pour la conception de pages HTML avec Figma.
+J’ai donc décidé de travailler directement dans un fichier HTML, où je pouvais gérer les couleurs et les styles avec des outils qui m’étaient plus familiers.
+
+Après avoir découvert un :term[plugin] capable de convertir un fichier HTML en maquette, j’ai pu y intégrer le résultat de mon travail,
+inspiré des premières esquisses et enrichi par mes compétences en web design.
 
 <Collapsible title="Voir les images">
-    Désolé, nous n'avons pas pensé à faire de screenshots des premières versions de notre Figma
-    <Figure>
+    L’ancien layout (header et footer) n’a pas pu être retrouvé, mais ces pages ont peu changé depuis.
+    <Figure lightbox>
         <Figure.Media>
-            <ImageOff size={128} />
+            <img src={ImgHomeFinal} alt="Refonte de la maquette de la page d’accueil"/>
         </Figure.Media>
         <Figure.Caption>
-            Creation de la page d'accueil maquette
+            Refonte de la maquette de la page d’accueil
         </Figure.Caption>
     </Figure>
-    <Figure>
+    <Figure lightbox>
         <Figure.Media>
-            <ImageOff size={128} />
+            <img src={ImgCodeFinal} alt="Refonte de la maquette de la page de code"/>
         </Figure.Media>
         <Figure.Caption>
-            Creation de la page de code maquette
+            Refonte de la maquette de la page de code
         </Figure.Caption>
     </Figure>
 </Collapsible>
-
-<u><b>Report Maker</b></u>
-
-Finitions de tout les composant, le gros du projet est fait.
 
 </Tabs.Item>
 <Tabs.Item label="Noah">
