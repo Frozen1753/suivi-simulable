@@ -8,10 +8,11 @@ cover:
     date: Mercredi 11 Novembre 2026
     title: Suivi mois de septembre
 ---
+import { ImageOff } from "lucide-react";
 import { Collapsible, Term, Figure, Tabs } from "report-maker";
 import { PageNavigation } from "../custom/components/PageNavigation";
-import IgSimulable1 from "../assets/SimeLABle_identite_graphique_1.png";
-import IgSimulable2 from "../assets/SimeLABle_identite_graphique_2.png";
+import ImgSimulable1 from "../assets/SimeLABle_identite_graphique_1.png";
+import ImgSimulable2 from "../assets/SimeLABle_identite_graphique_2.png";
 
 # Mois de Septembre
 
@@ -90,7 +91,7 @@ Ainsi, le projet a trouvé son nom : "SimuLABle" (Simulation Ludique d'Automate 
 <Collapsible title="Voir les images">
     <Figure lightbox>
         <Figure.Media>
-            <img src={IgSimulable1} alt="Icône et logo de Simulable"/>
+            <img src={ImgSimulable1} alt="Icône et logo de Simulable"/>
         </Figure.Media>
         <Figure.Caption>
             Icône et logo de Simulable
@@ -98,7 +99,7 @@ Ainsi, le projet a trouvé son nom : "SimuLABle" (Simulation Ludique d'Automate 
     </Figure>
     <Figure lightbox>
         <Figure.Media>
-            <img src={IgSimulable2} alt="Couleurs et police d'écriture de SimuLABle"/>
+            <img src={ImgSimulable2} alt="Couleurs et police d'écriture de SimuLABle"/>
         </Figure.Media>
         <Figure.Caption>
             Couleurs et police d'écriture de SimuLABle
@@ -176,7 +177,7 @@ J'ai écrit les parties mentionnées précédemment, à l'exception du Report Ma
 
 - Veilles technologique pour le backend et base de données
 - Schematisation de la base de donnée avec OnlineDB ([Eliot](#eliot) est chiant!)
-- Redaction document de cadrage
+- Rédaction document de cadrage
 
 <u><b>Veille technologique</b></u>
 
@@ -323,7 +324,20 @@ Enfin, le système dont moi et Eliot avons pensé pour les simulations sont de s
 
 ### Grigor
 
-- Redaction document de cadrage
+- Rédaction document de cadrage
+- Header/Footer maquettes
+
+<Collapsible title="Voir les images">
+    Désolé, nous n'avons pas pensé à faire de screenshots des premières versions de notre Figma
+    <Figure>
+        <Figure.Media>
+            <ImageOff size={128} />
+        </Figure.Media>
+        <Figure.Caption>
+            Creation du layout maquette
+        </Figure.Caption>
+    </Figure>
+</Collapsible>
 
 </Tabs.Item>
 </Tabs>
