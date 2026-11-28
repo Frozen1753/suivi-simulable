@@ -1,0 +1,87 @@
+<u>**Identité Graphique**</u>
+
+L'identité graphique a été terminée dès le premier jour.
+J'ai pu designer l'icône et le logo, faire le choix du thème, des couleurs, du slogan, des polices d'écriture, etc.
+Ainsi, le projet a trouvé son nom : "SimuLABle" (Simulation Ludique d'Automate en Bac à sable).
+
+<Collapsible title="Voir les images">
+    <Figure lightbox>
+        <Figure.Media>
+            <img src={ImgSimulable1} alt="Icône et logo de Simulable"/>
+        </Figure.Media>
+        <Figure.Caption>
+            Icône et logo de Simulable
+        </Figure.Caption>
+    </Figure>
+    <Figure lightbox>
+        <Figure.Media>
+            <img src={ImgSimulable2} alt="Couleurs et police d'écriture de SimuLABle"/>
+        </Figure.Media>
+        <Figure.Caption>
+            Couleurs et police d'écriture de SimuLABle
+        </Figure.Caption>
+    </Figure>
+</Collapsible>
+
+<u>**Veille Technologique**</u>
+
+Étant responsable de l':term[engine], j'ai accompagné [Noah](#noah) dans ses études sur la stack technique.
+Écrire notre propre :term[pseudo-langage]{id="pseudo_langage"} de programmation ne semble pas être la meilleure solution.
+En étudiant les possibilités offertes par :term[Rust], nous avons retenu :term[Rhai] pour l'exécution du code provenant des utilisateurs.
+De plus, nous pourrions isoler l'engine sur un deuxième backend, lié au principal, mais effectuant des appels restreints par principe d'étanchéité.
+
+<u>**Veille Concurrentielle**</u>
+
+En effectuant mes recherches, j'ai été surpris de voir qu'il y avait peu de projets similaires, mais qu'aucun n'avait en tête ce que nous voulons accomplir.
+Ce n'est pas très étonnant étant donné que notre projet n'est pas destiné au grand public, mais à un usage pédagogique au sein de l'IUT.
+
+Parmi mes recherches, quelques projets ont retenu mon attention comme Screeps (un "MMO de programmation"),
+NetLogo (qui se rapprocherait le plus de notre aspect pédagogique), ou encore CodinGame, CodeCombat et RoboCode pour le côté "défis"/"classement".
+Il y avait également Leek Wars, proposé par notre professeur et client M. Delavernhe, qui a été la toute première inspiration pour le projet.
+
+<u>**Veille Financière**</u>
+
+Étant donné que le projet développé s'inscrit dans un cadre étudiant et pédagogique, son objectif principal n'est pas commercial.
+Cela n'est pas non plus utile de compter le coût du :term[build], sachant qu'il correspond simplement à notre temps de développement dans le cadre de la SAÉ.
+
+Le principal coût serait celui du :term[run], plus précisément l'hébergement du site.
+Il faut héberger la base de données, les deux backends et les ressources nécessaires à l'exécution des simulations (bien qu'une classe d'élèves devrait suffire si on s'en sort bien).
+
+Cela dit, à plus long terme (si notre projet est un vrai *:term[hit]* et se démocratise au-delà de l'Université de Bourgogne), le projet pourrait toutefois être commercialisé.
+Une piste envisagée serait alors l'adoption d'un modèle :term[freemium]. Les fonctionnalités essentielles resteraient ainsi accessibles gratuitement,
+tandis que certaines fonctionnalités ou capacités avancées pourraient être proposées dans une offre payante.
+
+<u>**Études :term[Engine]**</u>
+
+Ayant déjà beaucoup travaillé sur des projets :term[React] ou :term[TypeScript], ainsi que sur un projet personnel cet été, je suis confiant de pouvoir réaliser l'engine avec ces technologies.
+Mais comme nous sommes en :term[SAÉ] et que le but est d'apprendre, j'ai étudié la possibilité d'utiliser un langage offrant une bonne solidité de code et de bonnes performances en calcul. Après de nombreuses discussions avec Noah, la possibilité d'utiliser Rust et d'interpréter les scripts en Rhai semblait être une bonne solution.
+
+Côté visualisation, mes options étaient :term[PixiJS], :term[ThreeJS] ou mon propre code. Voulant privilégier les performances, les deux outils externes semblent être le meilleur choix.
+Cela dit, ThreeJS étant utile pour le calcul 3D, PixiJS semble être la solution la plus raisonnable.
+
+<u>**Report Maker**</u>
+
+En parallèle, j'ai initialisé un projet React se basant sur le :term[plugin] :link[vite-plugin-singlefile]{href="https://www.npmjs.com/package/vite-plugin-singlefile" icon=true}.
+Cela permettrait de compiler une page éditable en :term[Markdown] en un unique fichier HTML, à la manière d'un PDF, mais avec la possibilité d'inclure des vidéos et du JavaScript.
+L'idée est de pouvoir écrire du :term[MDX], combinant la simplicité du Markdown avec la capacité de React à produire des composants plaçables comme du HTML.
+
+Noah, étant (comme à son habitude 🙄) mon :term[sparring-partner]{id="sparring_partner"} attitré, a fini par m'accompagner occasionnellement dans le développement.
+
+Le projet est fonctionnel, mais malheureusement pas encore assez optimisé.
+Le résultat est très plaisant visuellement et permet une rédaction facile, mais pèse encore trop lourd :
+les fichiers produits pèsent en moyenne `15 Mo` (aïe !).
+
+:::callout{title="Anecdote" type="info"}
+Il s'agit d'une évolution spirituelle de nos anciennes méthodes pour réaliser nos rapports.
+L'année dernière, Noah et moi avions fini avec un Markdown de 1 000 lignes, surchargé en CSS et HTML.
+C'était très joli et très complet, mais beaucoup trop long et éprouvant pour être convenablement répété pour d'autres rendus.
+:::
+
+<u>**Maquettes**</u>
+
+Une fois l'identité graphique terminée, je me suis lancé dans le maquettage,
+en posant les bases des pages et en recevant l'aide de Grigor pour le design basique d'un layout incluant un header et un footer.
+
+<u>**Document de cadrage**</u>
+
+J'ai écrit les parties mentionnées précédemment, à l'exception du Report Maker, car notre rendu était rédigé avec ce dernier.
