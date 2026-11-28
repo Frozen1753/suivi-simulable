@@ -1,6 +1,6 @@
-import { defineReport } from "report-maker";
-import SimulableIcon from "./assets/SimuLABle_icon_dark.svg?react";
-import SimulableLogo from "./assets/SimuLABle_logo.svg?react";
+import { defineReport } from "@report-maker";
+import SimulableIcon from "@report/assets/SimuLABle_icon_dark.svg?react";
+import SimulableLogo from "@report/assets/SimuLABle_logo.svg?react";
 
 /*
  * Priority order:

@@ -1,6 +1,6 @@
+import { Link } from "@report-maker";
 import { MoveLeftIcon, MoveRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { Link } from "report-maker";
 import styles from "./PageNavigation.module.css";
 
 type PageNavigationProps = {

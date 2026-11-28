@@ -1,4 +1,4 @@
-import { Code, type GlossaryEntries, GlossaryTerm, Link } from "report-maker";
+import { Code, type GlossaryEntries, GlossaryTerm, Link } from "@report-maker";
 
 export const terms = {
   mdx: <>Un fichier .mdx est un fichier <GlossaryTerm>Markdown</GlossaryTerm> pouvant contenir du code <GlossaryTerm>JSX</GlossaryTerm> intégré. Il est généralement compilé en JavaScript pour être utilisé dans des frameworks tels que React.</>,
