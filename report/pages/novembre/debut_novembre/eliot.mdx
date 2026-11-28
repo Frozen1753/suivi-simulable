@@ -1,3 +1,6 @@
+import VidRoomba from "@report/assets/Roomba.mp4"
+import VidFireForest from "@report/assets/FireForest.mp4"
+
 <u>**Report Maker**</u>
 
 - **Publication officielle**
@@ -121,16 +124,18 @@
     Pour illustrer *(et prouver)* le fonctionnement de l'engine, voici deux exemples de simulations que j'ai codé:
 
     <Tabs>
-        <Tabs.Item label="Feu de forêt 1D">
+        <Tabs.Item label="Feu de forêt">
 
         <Tabs>
             <Tabs.Item label="Écran PixiJS">
                 <Figure lightbox>
                     <Figure.Media>
-                        [image feu 1D]
+                        <video controls>
+                            <source src={VidFireForest} type="video/mp4"/>
+                        </video>
                     </Figure.Media>
                     <Figure.Caption>
-                        Écran de l'interpréteur graphique avec PixiJS
+                        Simulation feu de forêt
                     </Figure.Caption>
                 </Figure>
             </Tabs.Item>
@@ -138,7 +143,61 @@
                 ```json bar name="frames.json"
                 [
                     {
-                        ...
+                        "frame": 0,
+                        "changes": [
+                            {
+                                "id": "cell_0_0",
+                                "action": "create",
+                                "type": "square",
+                                "x": 120.0,
+                                "y": 80.0,
+                                "fill": "green",
+                                "stroke": "white",
+                                "rotation": 0.0
+                            },
+                            ...,
+                            {
+                                "id": "cell_4_4",
+                                "action": "create",
+                                "type": "square",
+                                "x": 280.0,
+                                "y": 240.0,
+                                "fill": "red",
+                                "stroke": "white",
+                                "rotation": 0.0
+                            },
+                            ...
+                        ]
+                    },
+                    {
+                        "frame": 1,
+                        "changes": [
+                            {
+                                "id": "cell_4_3",
+                                "action": "update",
+                                "fill": "red"
+                            },
+                            {
+                                "id": "cell_3_4",
+                                "action": "update",
+                                "fill": "red"
+                            },
+                            {
+                                "id": "cell_4_4",
+                                "action": "update",
+                                "fill": "gray"
+                            },
+                            {
+                                "id": "cell_5_4",
+                                "action": "update",
+                                "fill": "red"
+                            },
+                            {
+                                "id": "cell_4_5",
+                                "action": "update",
+                                "fill": "red"
+                            }
+                        ]
                     },
                     ...
                 ]
@@ -147,16 +206,18 @@
         </Tabs>
 
         </Tabs.Item>
-        <Tabs.Item label="Le Romba">
+        <Tabs.Item label="Le Roomba">
 
         <Tabs>
             <Tabs.Item label="Écran PixiJS">
                 <Figure lightbox>
                     <Figure.Media>
-                        [image romba 2D]
+                        <video controls>
+                            <source src={VidRoomba} type="video/mp4"/>
+                        </video>
                     </Figure.Media>
                     <Figure.Caption>
-                        Écran de l'interpréteur graphique avec PixiJS
+                        Simulation Roomba
                     </Figure.Caption>
                 </Figure>
             </Tabs.Item>
@@ -164,7 +225,59 @@
                 ```json bar name="frames.json"
                 [
                     {
-                        ...
+                        "frame": 0,
+                        "changes": [
+                        {
+                            "id": "block_2_1",
+                            "action": "create",
+                            ...
+                        },
+                        {
+                            "id": "block_1_2",
+                            "action": "create",
+                            ...
+                        },
+                        ...,
+                        {
+                            "id": "robot",
+                            "action": "create",
+                            ...
+                        }
+                        ]
+                    },
+                    {
+                        "frame": 1,
+                        "changes": [
+                        {
+                            "id": "robot",
+                            "action": "update",
+                            "x": 200.0
+                        },
+                        {
+                            "id": "block_2_1",
+                            "action": "delete"
+                        }
+                        ]
+                    },
+                    {
+                        "frame": 2,
+                        "changes": [
+                        {
+                            "id": "robot",
+                            "action": "update",
+                            "x": 240.0
+                        }
+                        ]
+                    },
+                    {
+                        "frame": 3,
+                        "changes": [
+                        {
+                            "id": "robot",
+                            "action": "update",
+                            "x": 280.0
+                        }
+                        ]
                     },
                     ...
                 ]
