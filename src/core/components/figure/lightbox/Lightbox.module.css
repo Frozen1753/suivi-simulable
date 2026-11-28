@@ -30,8 +30,10 @@
 
   border: 0;
   background: transparent;
-  color: var(--c-text-on-accent);
+  color: white;
 
   cursor: pointer;
   font-size: 2rem;
+
+  filter: drop-shadow(0 0 5px black) drop-shadow(0 0 5px color-mix( in srgb, black 100%, transparent ))
 }
