@@ -1,5 +1,4 @@
-
-<u>**Maquettes**</u>
+#### MAQUETTES
 
 J'ai retravaillé plusieurs pages :
 
@@ -59,7 +58,7 @@ J'ai également créé deux nouvelles pages :
     </Figure>
 </Collapsible>
 
-<u>**Report Maker**</u>
+#### REPORT MAKER
 
 De très grosses optimisations ! La taille moyenne des fichiers est passée de `14 Mo` à un peu plus de `700 Ko`, soit un fichier plus léger que son propre équivalent en PDF !
 
@@ -104,7 +103,7 @@ Je ne vais essayer de ne pas trop rentrer dans les détails, mais j'ai réussi �
 Au final, les fichiers produits pèsent environ `700 Ko`, selon leur contenu.
 Je mentirais si je disais que ces bricolages ont été faciles, mais ce qui compte, c'est que ça marche !
 
-<u>**Engine**</u>
+#### ENGINE
 
 J'ai passé pas mal de temps à apprendre :term[Rust], grâce à la documentation officielle et à de petits programmes que j'ai écrits de mon côté pour expérimenter.
 Je n'ai pas encore eu le temps de travailler sur l'engine, mais cette étape d'apprentissage me semblait nécessaire avant de commencer à le développer.
@@ -112,7 +111,7 @@ Je n'ai pas encore eu le temps de travailler sur l'engine, mais cette étape d'a
 Ce qui est pratique, c'est que lorsque je fais une erreur, le compilateur m'indique souvent précisément où elle se trouve et peut même suggérer une correction.
 Cela m'évite parfois d'aller chercher de l'aide ailleurs sur des forums ou d'appeler l'IA au secours. C'est absolument incroyable !
 
-<u>**Setup du projet monorepo**</u>
+#### SETUP PROJET MONOREPO
 
 Noah s'est occupé de mettre en place le projet :term[monorepo]. De mon côté, j'ai vérifié que la partie Rust de mon environnement frontend fonctionnait.
 Après quelques corrections et plusieurs allers-retours avec le reste du groupe, tout était stable.
@@ -121,7 +120,7 @@ Il me restait à vérifier comment concevoir des composants avec :term[Angular] 
 et à tester que :term[PixiJS] fonctionnait bien pour l'interpréteur graphique.
 J'ai aussi dû apprendre à utiliser un nouveau type de fichier de style, :term[LESS], utilisé par Taiga UI pour remplacer ou ajuster les styles par défaut.
 
-<u>**Interpréteur graphique**</u>
+#### INTERPRÉTEUR GRAPHIQUE
 
 J'ai rapidement retrouvé mes bases sur PixiJS. Son utilisation ne changeait pas radicalement de React, puisque l'essentiel du travail se faisait en :term[TypeScript].
 J'ai donc créé un petit interpréteur graphique capable d'afficher et d'effacer des formes simples : flèche, carré, cercle et triangle; ce sont nos :term[assets]{id="asset"}.

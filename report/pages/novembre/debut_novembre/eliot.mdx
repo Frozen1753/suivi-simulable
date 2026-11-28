@@ -1,290 +1,290 @@
 import VidRoomba from "@report/assets/Roomba.mp4"
 import VidFireForest from "@report/assets/FireForest.mp4"
 
-<u>**Report Maker**</u>
+#### REPORT MAKER
 
-- **Publication officielle**
+##### Publication officielle
   
-  Sur la suggestion des professeurs, le projet pourrait également être utile aux étudiants des autres promotions.
-  Comme je suis très favorable à l'open source, j'ai donc décidé de rendre le dépôt GitHub public, sous licence :term[MIT].
+Sur la suggestion des professeurs, le projet pourrait également être utile aux étudiants des autres promotions.
+Comme je suis très favorable à l'open source, j'ai donc décidé de rendre le dépôt GitHub public, sous licence :term[MIT].
+
+<Collapsible title="Accéder au projet">
+
+- Dépôt à cloner : :link[Dépôt GitHub — Frozen1753/report-maker]{href="https://github.com/Frozen1753/report-maker"}
+- Présentation du projet : :link[Présentation du Report Maker]{href="https://frozen1753.github.io/report-maker/"}
+
+</Collapsible>
+
+Cette présentation a elle-même été réalisée avec Report Maker, afin d'en faire une démonstration concrète.
+
+Une présentation orale du projet était également prévue pour les étudiants de deuxième année, le 24 novembre.
+
+##### Rédiger un rapport ne demande pas de savoir utiliser React ou JavaScript !
+
+L'idée derrière Report Maker est de rendre la rédaction de rapports aussi accessible que possible : si vous connaissez un peu le :term[Markdown], vous avez déjà tout ce qu'il faut pour commencer.
+Pas besoin de maîtriser :term[React], JavaScript ou :term[TypeScript] !
+
+La syntaxe est pensée pour rester *Markdown-friendly* : vous pouvez rédiger un rapport classique avec les outils habituels du Markdown,
+et/ou les composants par défaut fournis sans vous soucier de toute la partie technique.
+Mais si vous vous y connaissez plus, alors rien ne vous empêche de creer vos propres composants!
+
+On peut notamment utiliser sa syntaxe classique pour créer des liens avec `[]()` ou intégrer des ressources avec `![]()`, ainsi que des blocs de code :
+
+````md
+```language
+mon code
+```
+````
+
+Report Maker ajoute également des :term[directives]{id="directive"} avec :link[remark-directive]{href="https://www.npmjs.com/package/remark-directive" icon=true} pour appeler des fonctionnalités directement depuis le document.
+
+<Collapsible title="Les différentes syntaxes des directives">
+
+Il existe plusieurs manières d'écrire ces directives :
+
+**Sur une ligne**, possiblement à l'intérieur du texte :
+
+```md
+... Lorem ipsum sed qui :directive[children]{firstparam="value" secondparam="value" ...} rem moles ...
+```
+
+**Sur une ligne dédiée :**
+
+```md
+::directive[children]{firstparam="value" secondparam="value" ...}
+```
+
+**Sur plusieurs lignes**, avec une syntaxe qui rappelle les blocs de code Markdown :
+
+```md
+:::directive{firstparam="value" secondparam="value" ...}
+children
+:::
+```
+
+Ces syntaxes reposent sur plusieurs extensions :
+
+- :link[remark-directive]{href="https://www.npmjs.com/package/remark-directive" icon=true}
+- :link[remark-directive-mdx]{href="https://www.npmjs.com/package/remark-directive-mdx" icon=true}
+- :link[remark-directive-rehype]{href="https://www.npmjs.com/package/remark-directive-rehype" icon=true}
+
+</Collapsible>
+
+Il est aussi possible d'utiliser des composants React avec une syntaxe proche du HTML, grâce au :term[JSX]. Mais toujours Markdown-friendly !
+
+<Collapsible title="Exemple d'utilisation de composants React">
+
+```tsx
+<Tabs>
+<Tabs.Item label="Premier onglet">
+    contenu
+</Tabs.Item>
+<Tabs.Item label="Second onglet">
+    contenu
+</Tabs.Item>
+</Tabs>
+```
+
+Cette syntaxe permet notamment d'écrire directement du Markdown comme contenu d'un composant React. Ce contenu peut être transmis sous forme de :term[ReactNode]{id="react_node"}.
+
+</Collapsible>
+
+#### ENGINE
+
+##### Apprentissage de Rust
   
-  <Collapsible title="Accéder au projet">
+J'ai continué à apprendre :term[Rust], notamment en étudiant comment gérer Rhai, les :term[scopes]{id="scope"}, les :term[AST]{id="ast"} et d'autres notions nécessaires à l'engine.
+
+##### Début du développement de l'engine
   
-  - Dépôt à cloner : :link[Dépôt GitHub — Frozen1753/report-maker]{href="https://github.com/Frozen1753/report-maker"}
-  - Présentation du projet : :link[Présentation du Report Maker]{href="https://frozen1753.github.io/report-maker/"}
-  
-  </Collapsible>
-  
-  Cette présentation a elle-même été réalisée avec Report Maker, afin d'en faire une démonstration concrète.
-  
-  Une présentation orale du projet était également prévue pour les étudiants de deuxième année, le 24 novembre.
+:::callout{type="important" title="Petit rappel"}
+SimuLABle permettra à ses utilisateurs de créer, publier et tester des simulations.
+- En mode :term[sandbox], l'utilisateur choisit un environnement public, puis ouvre l'éditeur de code (voir la page :[Code](/octobre#figure-2)) pour écrire les fichiers `init.rhai` et `update.rhai`.
+- En mode challenge, les défis pourront classer les programmes des utilisateurs. C'est l'objectif de la page :[Challenge](/octobre#figure-5).
+:::
 
-- **Rédiger un rapport ne demande pas de savoir utiliser React ou JavaScript !**
+L'engine peut lire et exécuter quatre fichiers : `env.rhai`, `constraints.rhai`, `init.rhai` et `update.rhai`.
 
-  L'idée derrière Report Maker est de rendre la rédaction de rapports aussi accessible que possible : si vous connaissez un peu le :term[Markdown], vous avez déjà tout ce qu'il faut pour commencer.
-  Pas besoin de maîtriser :term[React], JavaScript ou :term[TypeScript] !
-  
-  La syntaxe est pensée pour rester *Markdown-friendly* : vous pouvez rédiger un rapport classique avec les outils habituels du Markdown,
-  et/ou les composants par défaut fournis sans vous soucier de toute la partie technique.
-  Mais si vous vous y connaissez plus, alors rien ne vous empêche de creer vos propres composants!
+<Collapsible title="Rôle des différents fichiers">
 
-  On peut notamment utiliser sa syntaxe classique pour créer des liens avec `[]()` ou intégrer des ressources avec `![]()`, ainsi que des blocs de code :
+- **`env.rhai`** : contient les règles de la simulation, écrites par son auteur. Il peut s'agir d'un feu de forêt, d'une nuée de robots, d'un Roomba qui nettoie une pièce, etc.
 
-  ````md
-  ```language
-  mon code
-  ```
-  ````
+- **`constraints.rhai`** : devrait être facultatif à terme. Pour le moment, il reste toutefois nécessaire afin de tester les challenges. Ce fichier expose une :term[API]{id="api"} de requête et une API d'action, afin de limiter les possibilités de triche pour l'utilisateur qui écrit les fichiers `init.rhai` et `update.rhai`.
 
-  Report Maker ajoute également des :term[directives]{id="directive"} avec :link[remark-directive]{href="https://www.npmjs.com/package/remark-directive" icon=true} pour appeler des fonctionnalités directement depuis le document.
+- **`init.rhai`** : contient le programme d'initialisation écrit par l'utilisateur qui teste un environnement.
 
-  <Collapsible title="Les différentes syntaxes des directives">
+- **`update.rhai`** : contient le programme exécuté pour faire évoluer la simulation, frame après frame. Il est également écrit par l'utilisateur.
 
-  Il existe plusieurs manières d'écrire ces directives :
+Ces deux derniers fichiers sont utilisés aussi bien en mode sandbox que dans le cadre d'un challenge.
 
-  **Sur une ligne**, possiblement à l'intérieur du texte :
+</Collapsible>
 
-  ```md
-  ... Lorem ipsum sed qui :directive[children]{firstparam="value" secondparam="value" ...} rem moles ...
-  ```
+<Collapsible title="Exemple de simulations">
 
-  **Sur une ligne dédiée :**
+Pour illustrer *(et prouver)* le fonctionnement de l'engine, voici deux exemples de simulations que j'ai codé:
 
-  ```md
-  ::directive[children]{firstparam="value" secondparam="value" ...}
-  ```
-
-  **Sur plusieurs lignes**, avec une syntaxe qui rappelle les blocs de code Markdown :
-
-  ```md
-  :::directive{firstparam="value" secondparam="value" ...}
-  children
-  :::
-  ```
-
-  Ces syntaxes reposent sur plusieurs extensions :
-
-  - :link[remark-directive]{href="https://www.npmjs.com/package/remark-directive" icon=true}
-  - :link[remark-directive-mdx]{href="https://www.npmjs.com/package/remark-directive-mdx" icon=true}
-  - :link[remark-directive-rehype]{href="https://www.npmjs.com/package/remark-directive-rehype" icon=true}
-
-  </Collapsible>
-
-  Il est aussi possible d'utiliser des composants React avec une syntaxe proche du HTML, grâce au :term[JSX]. Mais toujours Markdown-friendly !
-
-  <Collapsible title="Exemple d'utilisation de composants React">
-
-  ```tsx
-  <Tabs>
-    <Tabs.Item label="Premier onglet">
-      contenu
-    </Tabs.Item>
-    <Tabs.Item label="Second onglet">
-      contenu
-    </Tabs.Item>
-  </Tabs>
-  ```
-
-  Cette syntaxe permet notamment d'écrire directement du Markdown comme contenu d'un composant React. Ce contenu peut être transmis sous forme de :term[ReactNode]{id="react_node"}.
-
-  </Collapsible>
-
-<u>**Engine**</u>
-
-- **Apprentissage de Rust**
-  
-  J'ai continué à apprendre :term[Rust], notamment en étudiant comment gérer Rhai, les :term[scopes]{id="scope"}, les :term[AST]{id="ast"} et d'autres notions nécessaires à l'engine.
-
-- **Début du développement de l'engine**
-  
-  :::callout{type="important" title="Petit rappel"}
-  SimuLABle permettra à ses utilisateurs de créer, publier et tester des simulations.
-  - En mode :term[sandbox], l'utilisateur choisit un environnement public, puis ouvre l'éditeur de code (voir la page :[Code](/octobre#figure-2)) pour écrire les fichiers `init.rhai` et `update.rhai`.
-  - En mode challenge, les défis pourront classer les programmes des utilisateurs. C'est l'objectif de la page :[Challenge](/octobre#figure-5).
-  :::
-
-  L'engine peut lire et exécuter quatre fichiers : `env.rhai`, `constraints.rhai`, `init.rhai` et `update.rhai`.
-  
-  <Collapsible title="Rôle des différents fichiers">
-  
-  - **`env.rhai`** : contient les règles de la simulation, écrites par son auteur. Il peut s'agir d'un feu de forêt, d'une nuée de robots, d'un Roomba qui nettoie une pièce, etc.
-  
-  - **`constraints.rhai`** : devrait être facultatif à terme. Pour le moment, il reste toutefois nécessaire afin de tester les challenges. Ce fichier expose une :term[API]{id="api"} de requête et une API d'action, afin de limiter les possibilités de triche pour l'utilisateur qui écrit les fichiers `init.rhai` et `update.rhai`.
-  
-  - **`init.rhai`** : contient le programme d'initialisation écrit par l'utilisateur qui teste un environnement.
-  
-  - **`update.rhai`** : contient le programme exécuté pour faire évoluer la simulation, frame après frame. Il est également écrit par l'utilisateur.
-  
-  Ces deux derniers fichiers sont utilisés aussi bien en mode sandbox que dans le cadre d'un challenge.
-  
-  </Collapsible>
-
-  <Collapsible title="Exemple de simulations">
-
-    Pour illustrer *(et prouver)* le fonctionnement de l'engine, voici deux exemples de simulations que j'ai codé:
+<Tabs>
+<Tabs.Item label="Feu de forêt">
 
     <Tabs>
-        <Tabs.Item label="Feu de forêt">
-
-        <Tabs>
-            <Tabs.Item label="Écran PixiJS">
-                <Figure lightbox>
-                    <Figure.Media>
-                        <video controls>
-                            <source src={VidFireForest} type="video/mp4"/>
-                        </video>
-                    </Figure.Media>
-                    <Figure.Caption>
-                        Simulation feu de forêt
-                    </Figure.Caption>
-                </Figure>
-            </Tabs.Item>
-            <Tabs.Item label="Frames JSON">
-                ```json bar name="frames.json"
-                [
-                    {
-                        "frame": 0,
-                        "changes": [
-                            {
-                                "id": "cell_0_0",
-                                "action": "create",
-                                "type": "square",
-                                "x": 120.0,
-                                "y": 80.0,
-                                "fill": "green",
-                                "stroke": "white",
-                                "rotation": 0.0
-                            },
-                            ...,
-                            {
-                                "id": "cell_4_4",
-                                "action": "create",
-                                "type": "square",
-                                "x": 280.0,
-                                "y": 240.0,
-                                "fill": "red",
-                                "stroke": "white",
-                                "rotation": 0.0
-                            },
-                            ...
-                        ]
-                    },
-                    {
-                        "frame": 1,
-                        "changes": [
-                            {
-                                "id": "cell_4_3",
-                                "action": "update",
-                                "fill": "red"
-                            },
-                            {
-                                "id": "cell_3_4",
-                                "action": "update",
-                                "fill": "red"
-                            },
-                            {
-                                "id": "cell_4_4",
-                                "action": "update",
-                                "fill": "gray"
-                            },
-                            {
-                                "id": "cell_5_4",
-                                "action": "update",
-                                "fill": "red"
-                            },
-                            {
-                                "id": "cell_4_5",
-                                "action": "update",
-                                "fill": "red"
-                            }
-                        ]
-                    },
-                    ...
-                ]
-                ```
-            </Tabs.Item>
-        </Tabs>
-
+        <Tabs.Item label="Écran PixiJS">
+            <Figure lightbox>
+                <Figure.Media>
+                    <video controls>
+                        <source src={VidFireForest} type="video/mp4"/>
+                    </video>
+                </Figure.Media>
+                <Figure.Caption>
+                    Simulation feu de forêt
+                </Figure.Caption>
+            </Figure>
         </Tabs.Item>
-        <Tabs.Item label="Le Roomba">
-
-        <Tabs>
-            <Tabs.Item label="Écran PixiJS">
-                <Figure lightbox>
-                    <Figure.Media>
-                        <video controls>
-                            <source src={VidRoomba} type="video/mp4"/>
-                        </video>
-                    </Figure.Media>
-                    <Figure.Caption>
-                        Simulation Roomba
-                    </Figure.Caption>
-                </Figure>
-            </Tabs.Item>
-            <Tabs.Item label="Frames JSON">
-                ```json bar name="frames.json"
-                [
-                    {
-                        "frame": 0,
-                        "changes": [
+        <Tabs.Item label="Frames JSON">
+            ```json bar name="frames.json"
+            [
+                {
+                    "frame": 0,
+                    "changes": [
                         {
-                            "id": "block_2_1",
+                            "id": "cell_0_0",
                             "action": "create",
-                            ...
-                        },
-                        {
-                            "id": "block_1_2",
-                            "action": "create",
-                            ...
+                            "type": "square",
+                            "x": 120.0,
+                            "y": 80.0,
+                            "fill": "green",
+                            "stroke": "white",
+                            "rotation": 0.0
                         },
                         ...,
                         {
-                            "id": "robot",
+                            "id": "cell_4_4",
                             "action": "create",
-                            ...
-                        }
-                        ]
-                    },
-                    {
-                        "frame": 1,
-                        "changes": [
+                            "type": "square",
+                            "x": 280.0,
+                            "y": 240.0,
+                            "fill": "red",
+                            "stroke": "white",
+                            "rotation": 0.0
+                        },
+                        ...
+                    ]
+                },
+                {
+                    "frame": 1,
+                    "changes": [
                         {
-                            "id": "robot",
+                            "id": "cell_4_3",
                             "action": "update",
-                            "x": 200.0
+                            "fill": "red"
                         },
                         {
-                            "id": "block_2_1",
-                            "action": "delete"
-                        }
-                        ]
-                    },
-                    {
-                        "frame": 2,
-                        "changes": [
-                        {
-                            "id": "robot",
+                            "id": "cell_3_4",
                             "action": "update",
-                            "x": 240.0
-                        }
-                        ]
-                    },
-                    {
-                        "frame": 3,
-                        "changes": [
+                            "fill": "red"
+                        },
                         {
-                            "id": "robot",
+                            "id": "cell_4_4",
                             "action": "update",
-                            "x": 280.0
+                            "fill": "gray"
+                        },
+                        {
+                            "id": "cell_5_4",
+                            "action": "update",
+                            "fill": "red"
+                        },
+                        {
+                            "id": "cell_4_5",
+                            "action": "update",
+                            "fill": "red"
                         }
-                        ]
-                    },
-                    ...
-                ]
-                ```
-            </Tabs.Item>
-        </Tabs>
-
+                    ]
+                },
+                ...
+            ]
+            ```
         </Tabs.Item>
     </Tabs>
-  </Collapsible>
+
+    </Tabs.Item>
+    <Tabs.Item label="Le Roomba">
+
+    <Tabs>
+        <Tabs.Item label="Écran PixiJS">
+            <Figure lightbox>
+                <Figure.Media>
+                    <video controls>
+                        <source src={VidRoomba} type="video/mp4"/>
+                    </video>
+                </Figure.Media>
+                <Figure.Caption>
+                    Simulation Roomba
+                </Figure.Caption>
+            </Figure>
+        </Tabs.Item>
+        <Tabs.Item label="Frames JSON">
+            ```json bar name="frames.json"
+            [
+                {
+                    "frame": 0,
+                    "changes": [
+                    {
+                        "id": "block_2_1",
+                        "action": "create",
+                        ...
+                    },
+                    {
+                        "id": "block_1_2",
+                        "action": "create",
+                        ...
+                    },
+                    ...,
+                    {
+                        "id": "robot",
+                        "action": "create",
+                        ...
+                    }
+                    ]
+                },
+                {
+                    "frame": 1,
+                    "changes": [
+                    {
+                        "id": "robot",
+                        "action": "update",
+                        "x": 200.0
+                    },
+                    {
+                        "id": "block_2_1",
+                        "action": "delete"
+                    }
+                    ]
+                },
+                {
+                    "frame": 2,
+                    "changes": [
+                    {
+                        "id": "robot",
+                        "action": "update",
+                        "x": 240.0
+                    }
+                    ]
+                },
+                {
+                    "frame": 3,
+                    "changes": [
+                    {
+                        "id": "robot",
+                        "action": "update",
+                        "x": 280.0
+                    }
+                    ]
+                },
+                ...
+            ]
+            ```
+        </Tabs.Item>
+    </Tabs>
+
+</Tabs.Item>
+</Tabs>
+</Collapsible>
