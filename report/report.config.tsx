@@ -22,7 +22,7 @@ export default defineReport({
     date: "Mercredi 11 Novembre 2026",
     media: {
       content: <SimulableIcon />,
-      href: "https://github.com/Frozen1753/report-maker",
+      href: "https://github.com/ElPotatoCorp/SimuLABle/",
       ariaLabel: "Icon de SimuLABle",
     },
     authors: [
