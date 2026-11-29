@@ -1,0 +1,351 @@
+import { Callout, Collapsible, Figure, Separator, Tabs } from "@report-maker";
+
+# Contexte et besoin
+
+Cette année, notre :term[SAE] ne répond pas à un besoin fictif : nous répondons à une commande réelle formulée par notre professeur d'algorithmique et d'optimisation. Plutôt que de proposer un site web classique supplémentaire, il nous a été demandé de concevoir un outil pédagogique itérable, destiné à être réellement utilisé dans le cadre de son cours sur les automates.
+
+L'idée directrice est de fournir un outil permettant de créer et de faire tourner des simulations d'automates. Un utilisateur écrit un script qui définit l'initialisation et le comportement (l'«update») de chaque entité de la simulation. Par la suite, il peut visualiser cette simulation s'exécuter, puis publier son script pour le partager avec la communauté à l'aide d'un compte.
+
+<Separator label="Veille" />
+
+# Veille concurrentielle
+
+Afin de nous situer dans l'écosystème existant, nous avons analysé plusieurs projets proches de notre SAÉ. Aucun ne correspond exactement à ce que nous cherchions ; en revanche, certains partagent une partie de nos mécaniques et pourraient donc nous servir d'inspiration.
+
+## Panorama des solutions existantes
+
+- [Screeps](https://screeps.com/) : un « :term[MMO] de programmation » où chaque joueur écrit du JavaScript pour piloter des unités dans un monde persistant partagé, avec un classement global. C'est l'un des concurrents les plus proches en termes de mécanique (script → simulation → classement).
+
+- [CodinGame](https://www.codingame.com/) / [CodeCombat](https://codecombat.com/) : des plateformes de défis de programmation avec classement, mais sans véritable notion de simulation persistante ni d'entités autonomes évoluant durablement dans le temps. Elles se rapprochent de notre projet par leur aspect programmation, accessible aux étudiants comme aux amateurs.
+
+- [NetLogo](https://www.netlogo.org/) : un outil de référence pour la simulation :term[multi agents], utilisé notamment en enseignement et en recherche, mais moins orienté vers la compétition ou la publication communautaire de scripts. C'est le projet le plus académique de cette sélection.
+
+- [RoboCode](https://robocode.sourceforge.io/) : un jeu de programmation où l'on conçoit des robots qui s'affrontent dans une arène. Il propose des combats locaux ou en réseau, mais ne repose pas sur la publication communautaire d'environnements personnalisables.
+
+- [Leek Wars](https://leekwars.com/) : un jeu de programmation où les joueurs développent l'IA de leurs poireaux pour les faire combattre. Les combats, les outils de test et les tournois en font un projet pertinent sur les axes du script, de la simulation et de la compétition. Le jeu propose plusieurs modes de combat, mais les joueurs ne publient pas leurs propres environnements de simulation.
+
+## Fonctionnalités communes et éléments différenciants
+
+Notre projet se distingue par son approche à la fois communautaire, en ligne, académique et ludique. Les solutions présentées partagent néanmoins un socle commun : un langage ou un script pour piloter des entités, une boucle de simulation et, pour plusieurs d'entre elles, un système de classement.
+
+Les différences portent notamment sur la persistance de la simulation, la variété des environnements et la possibilité pour la communauté de publier des scripts ou des environnements.
+
+<table style={{ width: "100%", tableLayout: "fixed", borderCollapse: "collapse", fontSize:"1rem" }}>
+  <colgroup>
+    <col style={{ width: "21%" }} />
+    <col style={{ width: "13.16%" }} />
+    <col style={{ width: "13.16%" }} />
+    <col style={{ width: "13.16%" }} />
+    <col style={{ width: "13.16%" }} />
+    <col style={{ width: "13.16%" }} />
+    <col style={{ width: "13.20%" }} />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Critère</th>
+      <th>Screeps</th>
+      <th>CodinGame / CodeCombat</th>
+      <th>NetLogo</th>
+      <th>RoboCode</th>
+      <th>Leek Wars</th>
+      <th>Notre projet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Script utilisateur</td>
+      <td>Oui</td>
+      <td>Oui</td>
+      <td>Oui</td>
+      <td>Oui</td>
+      <td>Oui</td>
+      <td>Oui</td>
+    </tr>
+    <tr>
+      <td>Simulation d'entités autonomes</td>
+      <td>Oui</td>
+      <td>Partiel</td>
+      <td>Oui</td>
+      <td>Oui</td>
+      <td>Oui</td>
+      <td>Oui</td>
+    </tr>
+    <tr>
+      <td>Classement</td>
+      <td>Oui</td>
+      <td>Oui</td>
+      <td>Non</td>
+      <td>Oui*</td>
+      <td>Oui</td>
+      <td>Oui (itération 3)</td>
+    </tr>
+    <tr>
+      <td>Environnements multiples</td>
+      <td>Partiel</td>
+      <td>Partiel</td>
+      <td>Oui</td>
+      <td>Non</td>
+      <td>Partiel</td>
+      <td>Oui (itération 2)</td>
+    </tr>
+    <tr>
+      <td>Environnements publiables par la communauté</td>
+      <td>Non</td>
+      <td>Partiel</td>
+      <td>Partiel</td>
+      <td>Non</td>
+      <td>Non</td>
+      <td>Oui (itération 4)</td>
+    </tr>
+    <tr>
+      <td>Moteur utilisable hors-ligne</td>
+      <td>Partiel</td>
+      <td>Non</td>
+      <td>Oui</td>
+      <td>Oui</td>
+      <td>Non</td>
+      <td>Oui (itération 5)</td>
+    </tr>
+  </tbody>
+</table>
+
+\* RoboCode dispose de classements communautaires pour certaines compétitions et plateformes associées.
+
+Le tableau montre que notre projet réunit des caractéristiques que l'on retrouve séparément dans les autres solutions. Il associe un moteur téléchargeable, utilisable hors ligne, à des environnements définis par des jeux de règles interprétables plutôt que codés en dur. À terme, la communauté pourra également publier ses propres environnements, en plus de ses scripts. C'est cette combinaison qui distingue notre projet de solutions comme Screeps, RoboCode ou Leek Wars, davantage centrées sur leurs simulations et modes de jeu existants.
+
+::separator{label="Fonctionnalités"}
+
+# Description des fonctionnalités
+
+La solution permettra à un utilisateur de créer un compte, d'écrire un script définissant le comportement d'entités au sein d'un environnement de simulation, de faire tourner cette simulation et de la visualiser, puis de publier son script pour le comparer aux autres au sein d'un classement. Le développement est organisé en cinq itérations de complexité croissante.
+
+## Itération 1 — MVP
+
+`MVP`
+
+Cette itération sécurise la base du projet : un site fonctionnel avec un unique environnement, mais l'ensemble de la chaîne script → simulation → publication opérationnelle de bout en bout.
+
+- Site web avec système de compte (inscription / connexion) ;
+- Simulation d'un :term[automate cellulaire] imposé et codé en dur (auto-organisation d'une nuée de robots) ;
+- Les scripts écrits pour cet environnement sont publiables et consultables publiquement.
+
+## Itération 2 — Généralisation des environnements
+
+Cette itération fait sortir l'environnement du moteur codé en dur : il devient un ensemble de règles interprétées par le moteur, ouvrant la voie à plusieurs environnements distincts.
+
+- L'environnement n'est plus codé en dur dans le moteur : il devient un jeu de «:term[super règles]» interprétables (règles sur l'espace, limitations, comportements mis à disposition des entités, etc.) ;
+- Création de 3 à 4 environnements imposés, développés par l'équipe ;
+- Les scripts sont désormais rattachés à un environnement précis.
+
+## Itération 3 — Défis et classement
+
+Cette itération ajoute la dimension compétitive : un environnement ne se limite plus à un bac à sable, il propose des défis sur lesquels les scripts sont comparés.
+
+- Notion de **défi** rattaché à un environnement : un objectif mesurable (temps pour atteindre un état, score maximal, etc.), une métrique de classement et des conditions d'exécution fixées (état initial, durée maximale) ;
+- Définition d'un ou plusieurs défis pour chacun des environnements imposés par l'équipe ;
+- Soumission d'un script à un défi : l'exécution de référence est rejouée côté serveur afin de garantir que les résultats sont fiables et comparables ;
+- Scoreboard par défi, avec l'historique des soumissions de chaque utilisateur et son meilleur résultat ;
+- Page de résultats d'une exécution : métriques collectées, comparaison avec son meilleur essai et avec le premier du classement.
+
+## Itération 4 — Publication des environnements et des défis
+
+Dernière itération du cœur de la plateforme, elle ouvre la création de contenu à la communauté : l'équipe n'est plus la seule à produire des environnements et des défis.
+
+- Les utilisateurs peuvent créer leurs propres environnements à partir des «:term[super règles]» de l'itération 2, et les publier au même titre que les scripts ;
+- Les utilisateurs peuvent créer des défis sur n'importe quel environnement publié, y compris celui d'un autre utilisateur, en s'appuyant sur le système de défis de l'itération 3 ;
+- Un environnement ou un défi publié est **figé** : toute modification passe par une nouvelle version, afin de ne pas invalider les scripts et les classements existants ;
+- Chaque environnement et chaque défi dispose d'une page publique : description, auteur, version, scripts associés et classement ;
+- Deux modes d'utilisation d'un contenu publié : **libre** (exécution sans enjeu, pour expérimenter) ou **compétitif** (soumission au classement du défi) ;
+- Un moyen de signaler un contenu inadapté, avec dépublication possible par l'équipe.
+
+## Itération 5 — Usage hors-ligne
+
+Cette itération détache l'usage de la plateforme du site web, pour écrire et tester ses scripts en local, sans dépendre du serveur.
+
+- Le moteur devient téléchargeable et utilisable en local, avec le même comportement que celui de la plateforme ;
+- Les environnements et défis publiés peuvent être récupérés pour être exécutés en local ;
+- Les exécutions locales ne sont jamais prises en compte dans les classements : seule la soumission sur la plateforme, rejouée côté serveur, fait foi ;
+- Documentation d'installation et d'utilisation du moteur local ;
+- `Optionnel` Un :term[standalone] simplifié, afin de visualiser les exécutions faites via le moteur téléchargé.
+
+# Cibles utilisateurs et personas
+
+Trois profils d'utilisateurs principaux ont été identifiés.
+
+<Tabs>
+<Tabs.Item label="L'enseignant·e qui crée des environnements">
+  <ul>
+      <li><b>Rôle :</b> enseignant·e-chercheur·se en automates.</li>
+      <li><b>Objectifs :</b> disposer d'un support interactif pour illustrer des notions d'automates en cours ; proposer des exercices notés à ses étudiant·es sous forme de défis de script.</li>
+      <li><b>Besoins :</b> pouvoir définir un environnement avec des règles et un objectif précis, consulter les scripts soumis par ses étudiant·es et suivre un classement de classe.</li>
+      <li><b>Frustrations actuelles :</b> les outils académiques existants (type <a href="https://www.netlogo.org" target="_blank">NetLogo</a>) sont peu engageants pour le public étudiant et ne permettent pas de dimension compétitive ou de publication communautaire.</li>
+  </ul>
+  :::callout{type="note" title="Citation"}
+  «Je veux que mes étudiant·es aient envie d'optimiser leur script, pas seulement de le faire fonctionner.»
+  :::
+</Tabs.Item>
+<Tabs.Item label="L'étudiant·e qui écrit des scripts">
+  <ul>
+      <li><b>Rôle :</b> étudiant·e en BUT Informatique.</li>
+      <li><b>Objectifs :</b> réussir les défis proposés par son enseignant·e, progresser dans le classement, expérimenter différentes stratégies.</li>
+      <li><b>Besoins :</b> un moyen simple d'écrire et de tester rapidement son script, idéalement aussi hors-ligne pour itérer sans dépendre d'une connexion ; comprendre pourquoi son script échoue.</li>
+      <li><b>Frustrations actuelles :</b> les plateformes de type <a href="https://www.codingame.com" target="_blank">CodinGame</a> ne permettent pas de manipuler de vraies simulations avec des entités autonomes qui interagissent dans la durée.</li>
+  </ul>
+  :::callout{type="note" title="Citation"}
+  «Je veux pouvoir bidouiller mon script tranquillement chez moi avant de le soumettre pour de vrai.»
+  :::
+</Tabs.Item>
+<Tabs.Item label="La personne qui visite par curiosité">
+  <ul>
+    <li><b>Rôle :</b> toute personne curieuse de programmation.</li>
+    <li><b>Objectifs :</b> découvrir des scripts et environnements publiés sans forcément savoir coder ; s'inspirer de scripts existants pour progresser.</li>
+    <li><b>Besoins :</b> un accès en lecture simple, sans création de compte obligatoire, avec une visualisation claire des simulations.</li>
+    <li><b>Frustrations actuelles :</b> la plupart des plateformes de programmation compétitive nécessitent un compte pour tout consulter, ce qui freine la découverte.</li>
+  </ul>
+  :::callout{type="note" title="Citation"}
+    «J'aimerais juste regarder comment les autres s'y sont pris avant de me lancer.»
+  :::
+</Tabs.Item>
+</Tabs>
+
+::separator{label="Contraintes"}
+
+# Contraintes
+
+## Performances attendues
+
+Le moteur devra pouvoir exécuter plusieurs simulations sans ralentir l'expérience des utilisateurs. Comme le nombre d'opérations exécutables par un script est limité nativement, le coût CPU de chaque exécution peut être borné à l'avance. Cette limite facilitera le dimensionnement du serveur hébergeant le :term[backend engine].
+
+Pour répondre à ces contraintes, plusieurs mécanismes sont envisagés :
+
+- **Parallélisation** : lorsque plusieurs utilisateurs testeront leurs scripts simultanément, il faudra exécuter les simulations indépendantes en parallèle.
+- **Transmission différentielle** : transmettre au frontend uniquement les changements entre deux frames successives, plutôt que l'état complet de la simulation. Cela permettra de réduire la bande passante utilisée et le travail nécessaire à l'affichage.
+- **Traitement côté client** : confier l'interprétation des données reçues et le rendu graphique au frontend. Le serveur se dispensera ainsi de travail concernant l'affichage de la simulation, le relayant au navigateur.
+
+## Sécurité
+
+:::callout{type="caution" title="Point d'attention principal"}
+  Le projet exécute des **scripts écrits par des utilisateurs non fiables**. Le modèle retenu repose sur l'isolation par conception plutôt que sur une liste d'interdictions ajoutées après coup.
+:::
+
+- **:term[sandbox]** : les scripts devront être exécutés dans un sandbox, c'est a dire eviter les accès disques, réseaux ou systèmes d'exploitations. Seules les fonctions explicitement mises à disposition par l'environnement (les «super-règles») sont accessibles au script.
+- **Limites d'exécution** : un nombre maximal d'opérations, une taille maximale de structures de données et une profondeur maximale d'appel sont imposés à chaque exécution, empêchant boucles infinies, épuisement mémoire etc...
+- **Anti-triche** : l'utilisateur soumet juste le script, jamais un résultat de simulation. Le classement n'est alimenté qu'à partir d'une exécution réalisée et vérifiée par le :term[backend engine] ; la version téléchargeable de l'engine, bien qu'identique, n'a pas accès aux backends.
+- **Cloisonnement** : le :term[backend engine] n'expose qu'une API restreinte au :term[backend website] et n'a aucun accès direct à la base de données ; toute persistance transite par le :term[backend website];
+- **Comptes** : les mots de passe sont :term[hash] et jamais stockés en clair ; le nombre de tentatives de connexion est limité pour prévenir les attaques par force brute.
+
+Le flux ci-dessous illustre le point le plus critique, l'anti-triche : le score ne peut provenir que d'une exécution réalisée côté serveur.
+
+<Collapsible title="Architecture technique envisagée">
+
+```mermaid
+sequenceDiagram
+  actor U as Utilisateur
+  participant FE as Frontend
+  participant BW as Backend-Website
+  participant BE as Backend-Engine
+  participant DB as PostgreSQL
+
+  U->>FE: Soumet un script
+  FE->>BW: Envoi du script
+  BW->>BE: Demande d'exécution (job asynchrone)
+  BE->>BE: Exécution sandboxée
+  BE-->>BW: Résultat vérifié
+  BW->>DB: Enregistre le score
+  BW-->>FE: Classement mis à jour
+  FE-->>U: Affichage du résultat
+```
+
+</Collapsible>
+
+## Intégration dans un système existant
+
+L'outil est conçu comme un ensemble d'applications autonomes, sans dépendance à un système d'information existant de l'établissement. Selon les modalités d'hébergement retenues avec l'enseignant client, une intégration légère avec l'environnement numérique de l'école pourra être envisagée en évolution future, mais n'est pas requise pour les itérations 1 à 5.
+
+## Conformité réglementaire
+
+Le site collectant des données personnelles via les comptes utilisateurs (email, pseudonyme, mot de passe), le projet respectera les principes du :term[RGPD] :
+
+- **minimisation** des données collectées ;
+- **chiffrement** des informations sensibles ;
+- **droit à l'effacement** : tout utilisateur peut supprimer son compte ainsi que les données associées.
+
+::separator{label="Pistes techniques"}
+
+# Pistes techniques envisagées
+
+À ce stade du projet, les choix techniques ne sont pas encore définitivement arrêtés. Plusieurs pistes ont néanmoins été identifiées afin de répondre aux contraintes présentées précédemment. Elles seront précisées et validées lors de la phase de conception technique.
+
+- Pour les besoins de **performance** du moteur de simulation, :term[RUST] est actuellement envisagé, notamment pour son contrôle des ressources et ses performances d'exécution.
+
+- Pour la **sécurité des scripts utilisateurs**, l'utilisation de :term[Rhai] est envisagée. Il permettrait de n'exposer aux scripts que les fonctions explicitement autorisées par le moteur.
+
+- Le site pourrait reposer sur un frontend :term[Angular] et un backend **Rust avec :term[Axum]**, communiquant à travers une API :term[REST].
+
+- Les données liées aux comptes, scripts, environnements et classements seraient stockées dans une base **:term[PostgreSQL]**, potentiellement manipulée à l'aide de **:term[SeaORM]**.
+
+- Pour la visualisation des simulations, **:term[PixiJS]** constitue actuellement une piste afin de permettre un affichage graphique performant et suffisamment libre.
+
+:::callout{type="note" title="Des choix encore provisoires"}
+Ces technologies constituent des pistes de travail et non une architecture définitive. Leur pertinence sera étudiée plus précisément lors de la phase de conception prévue après la remise de cette note de cadrage.
+:::
+
+::separator{label="Organisation"}
+
+# Organisation du projet
+
+## Équipe et répartition des rôles
+
+Le projet est réalisé par une équipe de trois étudiants de BUT Informatique :
+
+| Membre | Rôle / responsabilités principales |
+|---|---|
+| **Eliot NADOUCE BOUROTTE** | Développement et optimisation du moteur et de la logique de simulation, participation à la direction artistique du site, au rendu graphique de la simulation et à l'outil utilisé pour produire les rapports du projet. |
+| **Noah GAUCHE PEREIRA** | Conception de la base de données, réflexion sur l'architecture technique générale et participation à la conception de la structure globale de l'application et au développement backend. |
+| **Grigor GASPARYAN** | Coordination générale du projet, suivi de l'avancement, développement principal du frontend et du backend lié aux fonctionnalités du site. |
+
+Les décisions importantes concernant l'architecture, les fonctionnalités et l'organisation générale du projet sont prises collectivement.
+
+## Méthode de travail
+
+Le développement est organisé de manière itérative. L'objectif est d'obtenir dans un premier temps une version fonctionnelle correspondant au MVP, puis de compléter progressivement la plateforme avec les fonctionnalités prévues dans les itérations suivantes.
+
+Le code source est versionné avec `Git` et centralisé sur `GitHub`. Les nouvelles fonctionnalités sont développées sur des branches dédiées avant leur intégration à la branche principale. Cette organisation permet aux différents membres de travailler en parallèle tout en conservant une version stable du projet.
+
+Les tâches sont réparties au sein de l'équipe et suivies régulièrement afin d'identifier l'avancement du projet, les éventuels blocages et les priorités à venir.
+
+## Planning prévisionnel
+
+Le planning ci-dessous présente les principales phases du projet et les livrables attendus. La majorité des dates indiquées restent prévisionnelles.
+
+| Période | Objectifs / livrables |
+|---|---|
+| **29/09/2026** | Rendez-vous client/investisseur, définition de la raison d'être du projet et des fonctionnalités envisagées |
+| **01/09 – 06/10/2026** | Veille concurrentielle et rédaction de la note de cadrage |
+| **06/10/2026** | **Remise du document de cadrage** |
+| **07/10 – 30/10/2026** | Conception de la base de données, définition détaillée de la stack technique et réalisation des maquettes Figma |
+| **30/10/2026** | **Remise des livrables de conception** |
+| **01/11 – 30/11/2026** | Mise en place du socle technique et développement des fonctionnalités essentielles |
+| **30/11/2026** | **Démonstration des fonctionnalités essentielles** |
+| **01/12/2026 → 29/01/2027** | Développement, intégration, tests et corrections du MVP |
+| **29/01/2027** | **Remise du rapport final et du code du projet** |
+| **31/01 – 15/03/2027** | Préparation de la soutenance et finalisation du projet |
+| **16/03/2027** | **Soutenance finale** |
+
+::separator{label="Finances"}
+
+# Volet financier
+
+Le projet est initialement développé dans un cadre étudiant et pédagogique. À ce stade, son objectif principal n'est donc pas commercial et le :term[cout de build] correspond essentiellement au temps de développement de l'équipe dans le cadre de la :term[SAE].
+
+Le principal :term[cout de run] concerne l'hébergement du site, de la base de données et du Backend-Engine, notamment en raison des ressources nécessaires à l'exécution des simulations.
+
+À plus long terme, l'enseignant à l'origine du projet pourrait toutefois décider de le commercialiser. Une piste envisagée serait alors l'adoption d'un **:term[freemium]**. Les fonctionnalités essentielles resteraient ainsi accessibles gratuitement, tandis que certaines fonctionnalités ou capacités avancées pourraient être proposées dans une offre payante.
+
+:::callout{type="note" title="Une évolution encore hypothétique"}
+Le modèle économique n'est pas arrêté à ce stade. Une éventuelle commercialisation dépendra notamment de l'évolution du projet, de son adoption et des coûts réels liés à son exploitation.
+:::
+
+En l'absence de données fiables sur les coûts d'exploitation et le nombre potentiel d'utilisateurs, aucun :term[seuil de rentabilite] précis ne peut encore être défini. Celui-ci pourra être étudié ultérieurement si une exploitation commerciale du projet est retenue.
+
+::separator{label="Fin"}
