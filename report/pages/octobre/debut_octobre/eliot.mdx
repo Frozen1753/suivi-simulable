@@ -21,7 +21,7 @@ J'ai également ajouté des fonctionnalités plus complexes :
 - `TOC` (*Table of Contents*), ou « sommaire », qui rassemble les titres du document au début de celui-ci.
 - `LOF` (*List of Figures*), ou « liste des figures », qui répertorie les figures du document.
 - :term[Mermaid], qui permet de créer rapidement des schémas plutôt que de les dessiner à la main.
-- `<Code/>`, qui affiche du code avec de la :term[coloration syntaxique]{id="coloration_syntaxique"}, permet de le copier facilement et peut afficher un nom de fichier.
+- `<Code/>`, qui affiche du code avec de la :term[coloration syntaxique], permet de le copier facilement et peut afficher un nom de fichier.
 - Les thèmes sombre et clair, sélectionnés en fonction des préférences du navigateur. De quoi éviter de s'exploser les yeux à minuit ou de ne rien voir en plein soleil !
 - :term[Shiki], le moteur de coloration syntaxique utilisé par `<Code/>`, s'adapte lui aussi au thème sélectionné.
 - `ThemePanel`, qui permet de modifier facilement le style du rapport sans avoir à parcourir les variables CSS. 
@@ -31,8 +31,8 @@ J'ai également ajouté des fonctionnalités plus complexes :
 
 Le plus gros du projet (*du moins, le plus simple*) était terminé.
 Il me restait maintenant à m'attaquer au problème qui pesait le plus lourd (***littéralement** haha...*) : essayer de réduire les `15 Mo`.
-J'ai donc commencé par supprimer autant de :term[dead code]{id="dead_code"} que possible, nous ramenant à `14 Mo`.
-J'ai aussi utilisé des outils comme :term[rollup-plugin-visualizer]{id="rollup_plugin_visualizer"},
+J'ai donc commencé par supprimer autant de :term[dead code] que possible, nous ramenant à `14 Mo`.
+J'ai aussi utilisé des outils comme :term[rollup-plugin-visualizer],
 dont j'étais déjà devenu fan lors de la dernière SAÉ, afin de comprendre quels éléments contribuaient le plus à la taille du fichier.
 
 J'ai ainsi identifié les principaux responsables, qui représentaient à eux seuls 95 % du poids : Shiki et Mermaid.

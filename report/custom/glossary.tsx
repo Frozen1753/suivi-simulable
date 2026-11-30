@@ -5,7 +5,7 @@ export const terms = {
   "rhai": <>Un langage de script conçu pour être intégré à des applications écrites en <Link href="https://www.rust-lang.org/" icon>Rust</Link>. Il permet notamment à une application d'exécuter du code écrit par ses utilisateurs. <Link href="https://rhai.rs/" icon>[En savoir plus]</Link></>,
   "sparring partner": <>Un interlocuteur stimulant, extérieur au projet, qui suscite la réflexion et favorise les progrès grâce à ses questions et à son regard extérieur.</>,
   "engine": <>"moteur en anglais", dans notre cas, la partie qui exécute les règles et les calculs nécessaires au fonctionnement des simulations.</>,
-  "pseudo langage": <>Un langage de programmation simplifié, créé spécialement pour un projet. Il permet de donner des instructions à un programme avec des règles définies par ses concepteurs.</>,
+  "pseudo-langage": <>Un langage de programmation simplifié, créé spécialement pour un projet. Il permet de donner des instructions à un programme avec des règles définies par ses concepteurs.</>,
   "rust": <>Un langage de programmation utilisé pour créer des logiciels. Il est notamment apprécié pour ses performances et sa capacité à aider les développeurs à éviter certaines erreurs. <Link href="https://www.rust-lang.org/" icon>[En savoir plus]</Link></>,
   "freemium": <>Modèle économique dans lequel une version de base d'un service est gratuite, tandis que certaines fonctionnalités supplémentaires sont payantes.</>,
   "react": <>Une bibliothèque JavaScript utilisée pour créer des interfaces de sites et d'applications à partir de composants réutilisables.</>,
