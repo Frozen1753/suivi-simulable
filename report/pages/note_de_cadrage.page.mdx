@@ -2,7 +2,7 @@ import { Callout, Collapsible, Figure, Separator, Tabs } from "@report-maker";
 
 # Contexte et besoin
 
-Cette année, notre :term[SAE] ne répond pas à un besoin fictif : nous répondons à une commande réelle formulée par notre professeur d'algorithmique et d'optimisation. Plutôt que de proposer un site web classique supplémentaire, il nous a été demandé de concevoir un outil pédagogique itérable, destiné à être réellement utilisé dans le cadre de son cours sur les automates.
+Cette année, notre :term[SAÉ] ne répond pas à un besoin fictif : nous répondons à une commande réelle formulée par notre professeur d'algorithmique et d'optimisation. Plutôt que de proposer un site web classique supplémentaire, il nous a été demandé de concevoir un outil pédagogique itérable, destiné à être réellement utilisé dans le cadre de son cours sur les automates.
 
 L'idée directrice est de fournir un outil permettant de créer et de faire tourner des simulations d'automates. Un utilisateur écrit un script qui définit l'initialisation et le comportement (l'«update») de chaque entité de la simulation. Par la suite, il peut visualiser cette simulation s'exécuter, puis publier son script pour le partager avec la communauté à l'aide d'un compte.
 
@@ -14,15 +14,15 @@ Afin de nous situer dans l'écosystème existant, nous avons analysé plusieurs 
 
 ## Panorama des solutions existantes
 
-- [Screeps](https://screeps.com/) : un « :term[MMO] de programmation » où chaque joueur écrit du JavaScript pour piloter des unités dans un monde persistant partagé, avec un classement global. C'est l'un des concurrents les plus proches en termes de mécanique (script → simulation → classement).
+- :link[Screeps]{href="https://screeps.com/" icon=true} : un « :term[MMO] de programmation » où chaque joueur écrit du JavaScript pour piloter des unités dans un monde persistant partagé, avec un classement global. C'est l'un des concurrents les plus proches en termes de mécanique (script → simulation → classement).
 
-- [CodinGame](https://www.codingame.com/) / [CodeCombat](https://codecombat.com/) : des plateformes de défis de programmation avec classement, mais sans véritable notion de simulation persistante ni d'entités autonomes évoluant durablement dans le temps. Elles se rapprochent de notre projet par leur aspect programmation, accessible aux étudiants comme aux amateurs.
+- :link[CodinGame]{href="https://www.codingame.com/" icon=true} / :link[CodeCombat]{href="https://codecombat.com/" icon=true} : des plateformes de défis de programmation avec classement, mais sans véritable notion de simulation persistante ni d'entités autonomes évoluant durablement dans le temps. Elles se rapprochent de notre projet par leur aspect programmation, accessible aux étudiants comme aux amateurs.
 
-- [NetLogo](https://www.netlogo.org/) : un outil de référence pour la simulation :term[multi agents], utilisé notamment en enseignement et en recherche, mais moins orienté vers la compétition ou la publication communautaire de scripts. C'est le projet le plus académique de cette sélection.
+- :link[NetLogo]{href="https://www.netlogo.org/" icon=true} : un outil de référence pour la simulation :term[multi-agents], utilisé notamment en enseignement et en recherche, mais moins orienté vers la compétition ou la publication communautaire de scripts. C'est le projet le plus académique de cette sélection.
 
-- [RoboCode](https://robocode.sourceforge.io/) : un jeu de programmation où l'on conçoit des robots qui s'affrontent dans une arène. Il propose des combats locaux ou en réseau, mais ne repose pas sur la publication communautaire d'environnements personnalisables.
+- :link[RoboCode]{href="https://robocode.sourceforge.io/" icon=true} : un jeu de programmation où l'on conçoit des robots qui s'affrontent dans une arène. Il propose des combats locaux ou en réseau, mais ne repose pas sur la publication communautaire d'environnements personnalisables.
 
-- [Leek Wars](https://leekwars.com/) : un jeu de programmation où les joueurs développent l'IA de leurs poireaux pour les faire combattre. Les combats, les outils de test et les tournois en font un projet pertinent sur les axes du script, de la simulation et de la compétition. Le jeu propose plusieurs modes de combat, mais les joueurs ne publient pas leurs propres environnements de simulation.
+- :link[Leek Wars]{href="https://leekwars.com/" icon=true} : un jeu de programmation où les joueurs développent l'IA de leurs poireaux pour les faire combattre. Les combats, les outils de test et les tournois en font un projet pertinent sur les axes du script, de la simulation et de la compétition. Le jeu propose plusieurs modes de combat, mais les joueurs ne publient pas leurs propres environnements de simulation.
 
 ## Fonctionnalités communes et éléments différenciants
 
@@ -126,7 +126,7 @@ La solution permettra à un utilisateur de créer un compte, d'écrire un script
 Cette itération sécurise la base du projet : un site fonctionnel avec un unique environnement, mais l'ensemble de la chaîne script → simulation → publication opérationnelle de bout en bout.
 
 - Site web avec système de compte (inscription / connexion) ;
-- Simulation d'un :term[automate cellulaire] imposé et codé en dur (auto-organisation d'une nuée de robots) ;
+- Simulation d'un :term[automate céllulaire] imposé et codé en dur (auto-organisation d'une nuée de robots) ;
 - Les scripts écrits pour cet environnement sont publiables et consultables publiquement.
 
 ## Itération 2 — Généralisation des environnements
@@ -336,7 +336,7 @@ Le planning ci-dessous présente les principales phases du projet et les livrabl
 
 # Volet financier
 
-Le projet est initialement développé dans un cadre étudiant et pédagogique. À ce stade, son objectif principal n'est donc pas commercial et le :term[cout de build] correspond essentiellement au temps de développement de l'équipe dans le cadre de la :term[SAE].
+Le projet est initialement développé dans un cadre étudiant et pédagogique. À ce stade, son objectif principal n'est donc pas commercial et le :term[cout de build] correspond essentiellement au temps de développement de l'équipe dans le cadre de la :term[SAÉ].
 
 Le principal :term[cout de run] concerne l'hébergement du site, de la base de données et du Backend-Engine, notamment en raison des ressources nécessaires à l'exécution des simulations.
 

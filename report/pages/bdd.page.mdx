@@ -39,7 +39,7 @@ Ce rapport ne détaille que ces 4 parties : les tables que tout le monde connaî
 
 # Scripting & Versioning
 
-On voulait un système de versioning très simple : pouvoir publier des :term[releases] et garder des :term[drafts], revenir en arrière facilement, ou simplement sauvegarder son travail. Pour ça, nous avons reproduit `git` en version allégée, pour coller exactement aux besoins du client sans être :term[bloated].
+On voulait un système de versioning très simple : pouvoir publier des :term[releases]{id="release"} et garder des :term[drafts]{id="draft"}, revenir en arrière facilement, ou simplement sauvegarder son travail. Pour ça, nous avons reproduit `git` en version allégée, pour coller exactement aux besoins du client sans être :term[bloated].
 
 <Figure lightbox>
     <Figure.Media>
@@ -52,13 +52,13 @@ On voulait un système de versioning très simple : pouvoir publier des :term[re
 
 - Les tables préfixées par `workspace` gèrent les espaces de travail.
 - `workspaces` représente un :term[repository] sur `git`, et son champ current_version_id joue le rôle du `HEAD`.
-- `workspace_versions` reprend le système de :term[commits] (avec possibilité de :term[revert]) et de :term[tags]. Chaque version pointe vers la précédente avec `parent_version_id`.
+- `workspace_versions` reprend le système de :term[commits]{id="commit"} (avec possibilité de :term[revert]) et de :term[tags]{id="tag"}. Chaque version pointe vers la précédente avec `parent_version_id`.
 
-Concrètement, on peut avoir un brouillon d'une ressource et le :term[tagger] pour en faire une :term[release]. C'est utile quand la ressource est publique mais qu'on ne veut pas publier une version instable.
+Concrètement, on peut avoir un brouillon d'une ressource et le :term[tagger]{id="tag"} pour en faire une :term[release]. C'est utile quand la ressource est publique mais qu'on ne veut pas publier une version instable.
 
 ## Optimisation & Performance
 
-On pourrait sauvegarder le contenu entier de chaque :term[commit], pour tout le monde, de manière exhaustive. Mais ça prendrait vite beaucoup de place pour pas grand-chose : `git` a déjà réglé le problème avec les :term[blobs], qui stockent chaque contenu de façon unique. Chez nous, `workspace_version_files` ne fait que pointer vers les contenus, qui eux vivent dans `blobs`.
+On pourrait sauvegarder le contenu entier de chaque :term[commit], pour tout le monde, de manière exhaustive. Mais ça prendrait vite beaucoup de place pour pas grand-chose : `git` a déjà réglé le problème avec les :term[blobs]{id="blob"}, qui stockent chaque contenu de façon unique. Chez nous, `workspace_version_files` ne fait que pointer vers les contenus, qui eux vivent dans `blobs`.
 
 <Collapsible title="En savoir plus">
 Nous reprenons le système de blobs, mais comment ça marche concrètement ?
@@ -178,7 +178,7 @@ Pour terminer, revenons sur un point sensible précisé récemment.
 
 On a vu qu'une ressource ne peut pas être supprimée, et à part dans de rares cas, presque rien ne le sera. Problème : le :term[RGPD] interdit de garder des données qui ne servent plus et qui contiennent des informations privées d'un utilisateur.
 
-Rassurez-vous, on y a pensé ! Comme beaucoup d'autres, nous conservons les données, mais :term[anonymisées].
+Rassurez-vous, on y a pensé ! Comme beaucoup d'autres, nous conservons les données, mais :term[anonymisées]{id="anonymise"}.
 
 Par exemple :
 
