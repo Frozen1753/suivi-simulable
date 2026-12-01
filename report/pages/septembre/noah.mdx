@@ -1,7 +1,3 @@
-- Veilles technologique pour le backend et base de données
-- Schematisation de la base de donnée avec OnlineDB ([Eliot](#eliot) est chiant!)
-- Rédaction document de cadrage
-
 <u>**Veille technologique**</u>
 
 J'ai été en charge de réaliser la veille technologique en suivant certains critères :
@@ -141,3 +137,26 @@ Ensuite, donner les scripts ainsi que le moteur à l'utilisateur veut dire qu'il
 Enfin, le système dont moi et Eliot avons pensé pour les simulations sont de sauvegarder un fichier d'instructions, comme ca, une runs peut etre revu meme s'il y avait un question d'aléatoire dedans. De ce fait, le moment ou le fichier est généré, il doit être renvoyé au backend, l'utilisateur pourrait le modifier afin de s'avantager de manière injuste avant de le renvoyer, laissant le backend penser que tout va bien.
 
 </Collapsible>
+
+<u>**Schématisation de la BDD**</u>
+
+J'ai passé un certains temps à faire l'UML sur DrawDB, avec au départ un très simple système de sauvegarde de fichier qui comprennait les tables suivantes :
+- `users`
+- `sessions`
+- `workspaces`
+- `environnements`
+- `challenges`
+- `runs`
+- `sandboxes`
+
+Puis ensuite, j'ai du trouver un moyen de faire un vrai versioning afin de lier des environnements / challenges avec des versions car [Eliot](#eliot) me l'a fait remarqué.
+Rajoutant donc quelques tables. Puis, faire une meilleur séparation des éxecutions avec les `executions` qui peuvent etre de type `sandboxes` ou `runs`.
+Puis avoir des logs (`audit_logs` et se qui en découle) et encore d'autres trucs genre de l'opti avec les indexes, le nombre de jointures, utilisé des blobs comme Git au lieu de sauvegarder tout bêtement, etc.
+
+Donc en gros, pas mal d'itération pour avoir une version parfaite!
+
+Spoiler alert : Elle va grandement changer au file du temps car j'avais malheureusement pas fait un truc parfait... T_T *sniff*
+
+<u>**Rédaction du document de cadrage**</u>
+
+J'ai juste fait ma partie, pas grand chose à dire la dessus.
