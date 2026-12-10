@@ -9,24 +9,106 @@ cover:
     title: Rendez-vous Clients
 ---
 
-# Validation de l'identité graphique
-Lundi 28 septembre 8h-9h
+# Septembre
 
-presentation des couleurs, texte, etc.
-validé par le client
+## Introduction au projet SAÉ
+**Date :** Lundi 9 septembre 8h-9h
 
-# Presentation de la note de cadrage
-Mardi 6 octobre ???
+**Description :**
+Cette réunion avait pour objectif de nous présenter officiellement les consignes du projet. Bien que le sujet d'automates cellulaires et d'optimisation avait été vaguement  évoqué l’année précédente, notre professeur, qui est également notre client, nous a exposé oralement ses idées pour le futur cahier des charges.
 
-présentation et fonctionnement de Report Maker,
-client satisfait, s'est amusé pendant 10min à faire grossir la souris
-suggestions pour le contenu de la note de cadrage avant rendu
+Au cours de l’année, nous devions réaliser un outil permettant à notre professeur de faire découvrir les automates cellulaires aux étudiants des prochaines promotions. Nous avions le choix de la technologie et de la forme du projet : site web, application, etc.
 
+Au fil de la discussion, une solution semblait répondre à la fois aux critères d’évaluation de la SAÉ et au besoin client exprimé : une application web. Il s’agirait d’une plateforme classique (avec des comptes et des publications, etc.) donnant accès à un moteur d’interprétation de simulations.
 
-# Presentation de l'engine
-Lundi 16 novembre 17h30-19h
+Au vu de la complexité du projet, du temps limité dont nous disposions en troisième année et de nos périodes d’alternance, nous avons décidé de définir un MVP ainsi que plusieurs itérations possibles, à réaliser en fonction du temps restant. Seul le MVP serait obligatoire, afin de garantir un rendu minimal même si le projet ne pouvait pas être mené à son terme dans son intégralité.
+ 
+Vous trouverez le détail des itérations sur la page d’accueil, dans la section :link[Itérations]{href="/#itérations" icon=true}.
 
-client très content des resultat
-si le projet est mené à bout, il pourra potentiellement serir à de la recherche en optimisation par le bies d'entrainement d'IA
-le contrat du update.rhai devrait limiter l'utilisateur a une seule action.
-notre prof faisait parti d'un club alors on a pas pu l'harceler plus longtemps
+Il était même envisagé que si le projet s’avérait impossible à réaliser en une seule année, notre travail serait la fondation d'une prochaine promotion qui en hériterait. Celle-ci pourrait alors poursuivre les itérations que nous n’aurions pas eu le temps de mener jusqu'au bout.
+
+**Participants :**
+- Frozen1753
+- ElPotato
+- Grator
+
+## Validation de l'identité graphique
+**Date :** Lundi 28 septembre 10h-12h
+
+**Description :**
+À la suite de la première réunion, nous avons fait de l’identité graphique notre priorité. Nous nous sommes accordés sur une palette de couleurs, des polices d’écriture et un thème adapté à un site de simulation à la fois ludique et scientifique.
+
+Le nom du projet : SimuLABle; jeu de mots entre « simulable » et « laboratoire », a été validé. Il a également été suggéré de trouver une signification à l’acronyme « Simu.L.A.B. ».
+
+Autrement, tous les autres éléments ont été validés.
+
+**Participants :**
+- Frozen1753
+- ElPotato
+- Grator
+
+## Validation du Icon/Logo et définition de SimuLABle
+**Date :** Septembre
+
+**Description :**
+Après avoir validé l’identité graphique, nous nous sommes réunis à nouveau pour choisir la définition du nom SimuLABle parmi plusieurs propositions. L’icône et le logo ont également été présentés et validés.
+
+Le client a retenu la proposition « Simulation Ludique d’Automate en Bac à sable ».
+
+**Participants :**
+- Frozen1753
+- ElPotato
+
+# Octobre
+
+## Presentation de la note de cadrage
+**Date :** Mardi 6 octobre
+
+**Description :**
+Afin de simplifier la rédaction des livrables, nous avons développé en parallèle un outil de rédaction de rapports nommé **Report Maker**. Comme nos professeurs seraient amenés à l’utiliser pour suivre le projet, il nous a semblé sympatique d’en faire une démonstration à notre client, en lui présentant également une première version de la note de cadrage. Nous lui avons aussi expliqué les fonctionnalités destinées à faciliter la lecture et l’évaluation du document.
+
+Le client s’est montré :term[relativement satisfait]{id="floriant__fait_joujou_avec_le_curseur"} de la présentation de la note de cadrage et des fonctionnalités de l’outil. Il en a profité pour nous faire quelques suggestions, que nous avons prises en compte avant le rendu.
+
+**Participants :**
+- Frozen1753
+- ElPotato
+
+# Novembre
+
+## Questions sur l'engine
+**Date :** Debut novembre 17h25-19h
+
+**Description :**
+Bien que nous soyons en période de stage, nous étions toujours motivés à l’idée d’avancer sur le projet. Nous sommes donc retourné à l'IUT à la fin de notre journée de travail pour ~harceler~ *rencontrer* notre client et lui faire part de notre progression.
+
+Cette rencontre a été particulièrement importante, car nos visions du fonctionnement des scripts utilisateur et de l’engine différaient. Nous avons donc échangé nos points de vue au cours d’une longue discussion.
+
+Nous pensions notamment que l’initialisation (fichier `init`) d’un automate pourrait être gérée librement par l’utilisateur en sandbox, puis rendue innacessible dans le cadre d’un challenge. Nous avons toutefois compris que, dans ce cas, l’utilisateur participant au challenge n’aurait plus l’occasion de se préparer. Il aurait alors dû recourir à un bricolage bancale, comme un `if frame==0 ...`, pour retrouver un fonctionnement similaire.
+
+Heureusement, nous avons abordé cette question à temps : il aurait été problématique de ne la découvrir qu’une fois l’engine développé.
+
+**Participants :**
+- Frozen1753
+- ElPotato
+
+## Presentation d'une version basique de l'engine
+**Date :** Lundi 23 novembre 17h30-19h
+
+**Description :**
+
+Bien que nous soyons toujours en periode d'alternance, nous avions développé une première version (suffisamment basique) de l'engine. Nous en avons fait une première démonstration officielle à notre client, à l’aide d’un programme ROOMBA (:link[voir la vidéo associée]{href="/novembre#figure-2" icon=true}).
+
+Le client à été très satisfait des resultats et de notre avancée. Notre méthodologie pourrais même servir à de la recherche en optimisation par le bies d'entrainement d'IA, tout du moins si le projet est mené à bout.
+Le client s’est montré extrèmement satisfait des résultats et de notre progression. Si le projet est mené à bien, notre application pourrait même être utilisée pour des recherches en optimisation dans le cadre de l’entraînement d’IA.
+
+Nous avons également revu plusieurs éléments, notamment le contrat de update.rhai, qui devrait limiter l’utilisateur à une seule action plutôt que de lui attribuer un budget d’actions.
+
+Malheureusement, nous n’avons pas pu prolonger ~l'harcelement~ *la discussion* avec notre professeur, car il devait rejoindre un club.
+
+**Participants :**
+- Frozen1753
+- ElPotato
+
+# Décembre
+
+...

@@ -18,7 +18,6 @@ export const terms = {
   "run": <>Le fonctionnement d'un logiciel ou d'un service après son lancement, notamment les ressources nécessaires pour qu'il reste accessible aux utilisateurs.</>,
   "sae": <>Une Situation d'Apprentissage et d'Évaluation : un projet pédagogique qui permet aux étudiants de mettre en pratique leurs connaissances.</>,
   "hit": <>Une création ou un produit qui connaît un grand succès et devient très populaire auprès du public.</>,
-  "userFunnyTerm": "C'est pas le cas! Ils veulent notre mal!",
   "dead code": <>Des segments de code source inutilisé durant l’exécution ou le <GlossaryTerm>build</GlossaryTerm> d’un programme.</>,
   "mermaid": <>Un outil qui génère des diagrammes à partir de descriptions textuelles, par exemple pour représenter un organigramme ou un diagramme de séquence. <Link href="https://mermaid.js.org/" icon>[En savoir plus]</Link></>,
   "rollup-plugin-visualizer": <>Un plugin de Rollup qui produit une représentation visuelle des modules inclus dans un build. Il aide à repérer les éléments qui contribuent le plus à la taille des fichiers générés. <Link href="https://www.npmjs.com/package/rollup-plugin-visualizer" icon>[En savoir plus]</Link></>,
@@ -82,4 +81,8 @@ export const terms = {
   "diff": <>Un diff affiche les différences entre deux versions d’un même contenu.</>,
   "timeout": <>Un timeout survient lorsque le serveur met trop de temps à répondre et que la requête est abandonnée.</>,
   "anonymise": <>Des données anonymisées ne permettent plus d’identifier une personne, même indirectement.</>,
+
+  // jokes 
+  "always_trusting_users": "C'est pas le cas! Ils veulent notre mal!",
+  "floriant__fait_joujou_avec_le_curseur": "Il s'est amusé pendant 10 minutes à faire grossir le curseur de la souris (fonctionnalité linux pour trouver le curseur), en même temps de lire le rapport. 🙄",
 } satisfies GlossaryEntries;
